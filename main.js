@@ -30,17 +30,13 @@
 
 
     "me.k1": "Estudio",
-    "me.t1": "Ciencia e Ingeniería de Datos",
-    "me.p1": "En la Universidad Rey Juan Carlos (URJC), en Madrid.",
+    "me.p1": "Ciencia e Ingeniería de Datos en la Universidad Rey Juan Carlos.",
     "me.k2": "Experiencia",
-    "me.t2": "Tres años en administración",
-    "me.p2": "En un puesto de administrativo en Viper Suministros Industriales.",
-    "me.k3": "Builder",
-    "me.t3": "Sistemas operativos agénticos",
-    "me.p3": "Construyo sistemas que potencian la eficiencia de las empresas: agentes de IA que trabajan sobre una base de datos bien estructurada, con un panel de control encima.",
+    "me.p2": "Tres años en un puesto de administrativo en Viper Suministros Industriales.",
+    "me.k3": "Construyendo",
+    "me.p3": "Sistemas operativos agénticos escalables que ayudan a las empresas a ser más eficaces y a sacar su máximo potencial.",
     "me.k4": "Open source",
-    "me.t4": "Proyectos pequeños, a menudo",
-    "me.p4": "Cada poco tiempo publico un pequeño proyecto open source, como <a class=\"more\" href=\"#open-source\">agent-regression</a>, tests de regresión para agentes de IA.",
+    "me.p4": "A menudo extraigo pequeñas partes de mis proyectos que me parecen interesantes y aplicables a muchos otros.",
 
     "proj.title": "Proyectos propios",
     "proj.intro": "Lo que llevo yo. Dos proyectos, una arquitectura. Los dos son privados; te los enseño en directo encantado.",
