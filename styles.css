@@ -193,7 +193,7 @@ main, .foot { position: relative; z-index: 1; }
   font-family: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 .fact h3 { margin: 0; font-weight: 600; font-size: clamp(1.8rem, min(2.9vw, 5.4vh), 3.6rem); line-height: 1; letter-spacing: -0.025em; }
-.fact p { margin: clamp(10px, 1.8vh, 20px) 0 0; max-width: 46ch; font-size: clamp(16px, 1.25vw, 22px); line-height: 1.5; color: #3A3B40; text-wrap: pretty; }
+.fact p { margin: clamp(10px, 1.8vh, 20px) 0 0; max-width: 46ch; font-size: clamp(16px, 1.25vw, 22px); line-height: 1.5; color: #3A3B40; }
 @media (max-width: 640px) { .facts { grid-template-columns: 1fr; justify-content: start; } }
 
 /* ── projects ── */
@@ -365,6 +365,10 @@ main, .foot { position: relative; z-index: 1; }
   .links a { padding-block: 13px; }
   .freelance { margin-top: 16px; }
 }
+
+/* running text is justified; one-line texts and last lines stay as they are */
+.fact p, .p-what, .spec dd, .cols p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 8 4 4; text-wrap: wrap; }
+.spec dd a { text-align: left; }
 
 /* ── responsive ── */
 @media (max-width: 1080px) {
