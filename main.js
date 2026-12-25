@@ -36,7 +36,7 @@
     "me.k3": "Construyendo",
     "me.p3": "Sistemas operativos agénticos escalables que ayudan a las empresas a ser más eficaces y a sacar su máximo potencial.",
     "me.k4": "Open source",
-    "me.p4": "A menudo extraigo pequeñas partes de mis proyectos que me parecen interesantes y aplicables a muchos otros.",
+    "me.p4": "A menudo extraigo pequeñas partes de mis proyectos que me parecen interesantes y aplicables a muchos otros, y las publico en mi GitHub.",
 
     "proj.title": "Proyectos propios",
     "proj.intro": "Lo que llevo yo. Dos proyectos, una arquitectura. Los dos son privados; te los enseño en directo encantado.",
