@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600&display=swap">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -34,7 +34,7 @@
   <div class="wrap bar-in">
     <a class="mark" href="#top">bruno arnaiz</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#now" data-i18n="nav.now">Now</a>
+      <a href="#me" data-i18n="nav.me">What about me</a>
       <a href="#projects" data-i18n="nav.ventures">Ventures</a>
       <a href="#open-source" data-i18n="nav.oss">Open source</a>
       <a href="#how" data-i18n="nav.how">How I build</a>
@@ -71,31 +71,31 @@
   </section>
   </div>
 
-  <!-- ─────────── 00 NOW ─────────── -->
-  <section class="sec" id="now" data-slide>
-    <div class="wrap sec-grid">
-      <header class="sec-head reveal">
-        <span class="idx">00 /</span>
-        <h2 data-i18n="now.title">Now</h2>
-        <p class="stamp" data-i18n="now.stamp">Updated Nov 2026</p>
-      </header>
-      <div class="sec-body">
-        <div class="now-grid">
-          <article class="now-item reveal">
-            <h3 class="k" data-i18n="now.k1">Building</h3>
-            <p data-i18n="now.building">Focused on two projects that are identical under the hood and very different on the outside: <strong>Neuvora</strong>, for businesses, and <strong>StudyFlow</strong>, for students. Same stack, same architecture — different customer.</p>
-          </article>
-          <article class="now-item reveal">
-            <h3 class="k" data-i18n="now.k2">Exploring</h3>
-            <p data-i18n="now.exploring">The problem I keep coming back to: making AI agents — whose outputs are inherently unpredictable — coexist with the traceability and rigor that a database, and every channel connected to it, demand. Around that core: fine-tuning open-source models, running agents inside Supabase Edge Functions, and strategies that let an AOS grow without turning into a chaotic pile of data.</p>
-          </article>
-        </div>
-
-        <div class="events reveal">
-          <h3 class="k" data-i18n="now.k3">Where to find me</h3>
-          <p data-i18n="now.events">I’d like to go to more events for founders and developers, where I can meet people who share my ambitions and interests.</p>
-          <p class="note" data-i18n="now.meet">Know a good one? Tell me about it.</p>
-        </div>
+  <!-- ─────────── WHAT ABOUT ME ─────────── -->
+  <section class="sec" id="me" data-slide>
+    <div class="wrap me">
+      <h2 class="title-liquid" lang="en"><span class="name-txt">What about me</span><canvas class="name-gl" aria-hidden="true"></canvas></h2>
+      <div class="facts">
+        <article class="fact reveal" style="--d:0">
+          <p class="k" data-i18n="me.k1">Studying</p>
+          <h3 data-i18n="me.t1">Data Science &amp; Engineering</h3>
+          <p data-i18n="me.p1">At Universidad Rey Juan Carlos (URJC), in Madrid.</p>
+        </article>
+        <article class="fact reveal" style="--d:1">
+          <p class="k" data-i18n="me.k2">Experience</p>
+          <h3 data-i18n="me.t2">Three years in administration</h3>
+          <p data-i18n="me.p2">In an administrative role at Viper Suministros Industriales, an industrial supplies company.</p>
+        </article>
+        <article class="fact reveal" style="--d:2">
+          <p class="k" data-i18n="me.k3">Builder</p>
+          <h3 data-i18n="me.t3">Agentic operating systems</h3>
+          <p data-i18n="me.p3">I build systems that make companies more efficient: AI agents working on a well-structured database, with a control panel on top.</p>
+        </article>
+        <article class="fact reveal" style="--d:3">
+          <p class="k" data-i18n="me.k4">Open source</p>
+          <h3 data-i18n="me.t4">Small projects, often</h3>
+          <p data-i18n="me.p4">Every so often I publish a small open-source project, like <a class="more" href="#open-source">agent-regression</a>, regression tests for AI agents.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -404,8 +404,8 @@
   </div>
 </footer>
 
-<script src="main.js?v=6"></script>
-<script src="name.js?v=6"></script>
-<script src="slides.js?v=6"></script>
+<script src="main.js?v=9"></script>
+<script src="name.js?v=9"></script>
+<script src="slides.js?v=9"></script>
 </body>
 </html>

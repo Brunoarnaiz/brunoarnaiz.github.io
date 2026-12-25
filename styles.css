@@ -117,17 +117,17 @@ main, .foot { position: relative; z-index: 1; }
 }
 .name-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: none; pointer-events: none; }
 .name.gl { transition: none !important; }
-.gl-on .name-gl { display: block; }
+.name-gl.on { display: block; }
 .hero-ui { position: relative; display: flex; flex-direction: column; }
-/* hero → now: the hero stays pinned for 1.5 screens while the name melts (name.js) */
+/* hero → about me: the hero stays pinned for 1.5 screens while the name melts (name.js) */
 .melt .stage { height: 250svh; margin-bottom: -100svh; }
 .melt .hero { position: sticky; top: 0; height: 100svh; overflow: hidden; }
-.melt #now { border-top-color: transparent; }
-.melt #now .sec-grid { opacity: var(--out, 0); transform: translateY(calc((1 - var(--out, 0)) * 70px)); filter: blur(calc((1 - var(--out, 0)) * 10px)); }
-.melt #now .sec-grid.done { opacity: 1; transform: none; filter: none; }
+.melt #me { border-top-color: transparent; }
+.melt #me .me { opacity: var(--out, 0); transform: translateY(calc((1 - var(--out, 0)) * 70px)); filter: blur(calc((1 - var(--out, 0)) * 10px)); }
+.melt #me .me.done { opacity: 1; transform: none; filter: none; }
 /* one gesture = one screen (slides.js) */
 .slides { scroll-behavior: auto; }
-.name.gl .name-txt { position: absolute; opacity: 0; font-size: 16px; }
+.gl .name-txt { position: absolute; opacity: 0; font-size: 16px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); font-size: 16px; }
 /* lede: one line on desktop (fitted by main.js), wraps on phones */
 .lede {
@@ -178,24 +178,19 @@ main, .foot { position: relative; z-index: 1; }
 .sec-body { min-width: 0; }
 .sec-body > :last-child { margin-bottom: 0; }
 
-/* ── now ── */
-.now-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-.now-item, .events {
-  background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: clamp(20px, 2.6vw, 28px);
+/* ── what about me ── */
+.title-liquid {
+  position: relative; margin: 0; white-space: nowrap; text-transform: uppercase;
+  font: 600 calc((100vw - 2 * var(--gutter)) / 8.4)/1 "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -0.02em;
 }
-.now-item p, .events p { margin: 0; font-size: 16.5px; line-height: 1.6; text-wrap: pretty; }
-.events { margin-top: 20px; }
-.event-list { list-style: none; margin: 18px 0 0; padding: 0; border-top: 1px solid var(--fg); }
-.event {
-  display: grid; grid-template-columns: 150px auto 1fr; align-items: baseline; gap: 6px 22px;
-  padding: 16px 0; border-bottom: 1px solid var(--line);
-}
-.event time { font: 500 13px/1.4 var(--f-mono); color: var(--muted); }
-.event a { font: 400 1.75rem/1 var(--f-display); text-decoration: none; letter-spacing: -0.01em; }
-.event a:hover { background: var(--lime-soft); }
-.event span { color: var(--muted); font-size: 15px; }
-.events-empty { margin-top: 16px !important; color: var(--muted); }
-.events .note { margin-top: 16px; font: 400 13px/1.5 var(--f-mono); color: var(--muted); }
+.title-liquid .name-gl { max-width: none; inset: auto; }
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 44px); margin-top: clamp(32px, 8vh, 88px); }
+.fact { border-top: 2px solid var(--fg); padding-top: 18px; }
+.fact h3 { margin: clamp(14px, 3vh, 28px) 0 0; font: 400 clamp(1.8rem, 2.5vw, 3rem)/1.04 var(--f-display); letter-spacing: -0.015em; text-wrap: balance; }
+.fact p:not(.k) { margin: 14px 0 0; font-size: clamp(16px, 1.1vw, 19px); line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.fact .more { color: var(--fg); }
+@media (max-width: 1080px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .facts { grid-template-columns: 1fr; gap: 28px; } }
 
 /* ── projects ── */
 .projects { display: grid; gap: 28px; }
@@ -379,11 +374,9 @@ main, .foot { position: relative; z-index: 1; }
   .rules { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
-  .now-grid { grid-template-columns: 1fr; }
   .meta { grid-template-columns: 1fr; }
   .meta div { padding: 12px 0; }
   .meta div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
-  .event { grid-template-columns: 1fr; gap: 4px; }
   .stack .row { grid-template-columns: 1fr; gap: 4px; }
   .spec div { grid-template-columns: 1fr; gap: 2px; }
   .links a { grid-template-columns: minmax(0, 1fr) auto; }

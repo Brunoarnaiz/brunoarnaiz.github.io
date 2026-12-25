@@ -1,16 +1,12 @@
-/* Hero name as liquid white porcelain — same relief as the LITS site, on paper white.
+/* Big titles (the name, "What about me") as liquid white porcelain — same relief as the LITS site.
    The text is drawn on a canvas, turned into a distance field and lit in a shader.
-   Without WebGL (or JS) the plain <h1> text stays visible. */
+   Without WebGL (or JS) the plain <h1> text stays visible.
+   Only the name melts: it is the one with the hero options. */
 (function () {
   "use strict";
-  var h1 = document.querySelector(".name"), cv = document.querySelector(".name-gl"), hero = document.querySelector(".hero");
-  if (!h1 || !cv || !hero) return;
-  var TEXT = h1.querySelector(".name-txt").textContent.toUpperCase();
+  var root = document.documentElement, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var FONT = '"Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif', WEIGHT = 600;
   var LIP = 1.42;        // outer edge of the letters, in half-strokes
-  var gl = cv.getContext("webgl", { antialias: false, premultipliedAlpha: true });
-  if (!gl || !gl.getExtension("OES_texture_float")) return;
-
   /* ── 1. distance field ───────────────────────────────────────── */
   function edt(f, w, h) {               // squared euclidean distance transform (Felzenszwalb)
     var n = Math.max(w, h), z = new Float32Array(n + 1), v = new Int32Array(n), d = new Float32Array(n), g = new Float32Array(n), x, y;
@@ -106,6 +102,11 @@
     "  col = clamp(col, 0., 1.);",
     "  gl_FragColor = vec4(col*alpha, alpha + shadow*(1.-alpha))*uFade; }"
   ].join("\n");
+  /* el: the heading · cv: its canvas · hero: the melting slide, only for the name */
+  function liquid(el, cv, hero) {
+  var gl = cv.getContext("webgl", { antialias: false, premultipliedAlpha: true });
+  if (!gl || !gl.getExtension("OES_texture_float")) return;
+  var words = el.querySelector(".name-txt").textContent.trim().toUpperCase().split(/\s+/);
   function shader(type, src) {
     var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
     if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(s));
@@ -124,9 +125,8 @@
   var U = {}; ["uFS", "uRes", "uM", "uVel", "uT", "uF", "uAA", "uK", "uLip", "uSh", "uDer", "uNiv", "uTop", "uFade"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
   gl.uniform1f(U.uLip, LIP);
 
-  /* ── 3. layout: the canvas covers the hero; the word goes edge to edge ─ */
-  var root = document.documentElement, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var now = document.querySelector("#now .sec-grid"), ui = document.querySelector(".hero-ui");
+  /* ── 3. layout: edge to edge; the hero canvas covers the slide, the others just the title ─ */
+  var next = hero && document.querySelector("#me .me"), ui = hero && document.querySelector(".hero-ui");
   var W = 0, H = 0, lastW = 0, lastH = 0;
   function layout() {
     var vw = root.clientWidth, vh = window.innerHeight, side = Math.max(6, vw * .01), avail = vw - 2 * side;
@@ -134,31 +134,42 @@
     if (vw === lastW && (vh === lastH || vw < 760)) return;
     lastW = vw; lastH = vh;
 
-    var c = document.createElement("canvas"), x = c.getContext("2d"), letters = TEXT.split("");
+    var c = document.createElement("canvas"), x = c.getContext("2d");
     x.font = WEIGHT + " 1000px " + FONT;
-    var ms = letters.map(function (l) { return x.measureText(l); }), last = ms.length - 1;
     var iInk = x.measureText("l"), stroke = iInk.actualBoundingBoxRight + iInk.actualBoundingBoxLeft;   // at 1000px
-    var lip = (LIP - 1) * stroke / 2, gap = stroke * .22;
-    var i, adv = 0;
-    for (i = 0; i < last; i++) adv += ms[i].width + gap;
-    var left = -ms[0].actualBoundingBoxLeft, right = adv + ms[last].actualBoundingBoxRight;
-    var asc = ms[0].actualBoundingBoxAscent, desc = Math.max.apply(null, ms.map(function (m) { return m.actualBoundingBoxDescent; }));
-    var k = Math.min(avail / (right - left + 2 * lip), vh * .5 / (asc + desc + 2 * lip));   // capped only on very flat windows
-    var boxW = (right - left + 2 * lip) * k, boxH = (asc + desc + 2 * lip) * k;
-    var x0 = (vw - boxW) / 2;
-    h1.style.marginLeft = x0 - parseFloat(getComputedStyle(hero).paddingLeft) + "px"; h1.style.width = boxW + "px"; h1.style.height = boxH + "px";
-    // pin the hero for the melt only if its content fits the window
-    root.classList.remove("melt");
-    if (!still && now && hero.offsetHeight <= vh + 1) root.classList.add("melt");
-    W = hero.clientWidth; H = hero.clientHeight;
-    var y0 = h1.offsetTop, dpr = Math.min(window.devicePixelRatio || 1, W < 1000 ? 2 : 1.5);
+    var lip = (LIP - 1) * stroke / 2, gap = stroke * .22, i;
+    // one line; on phones a long title breaks after the first word
+    var lines = (words.length > 1 && vw < 760 ? [words[0], words.slice(1).join(" ")] : [words.join(" ")]).map(function (text) {
+      var letters = text.split(""), ms = letters.map(function (l) { return x.measureText(l); }), last = ms.length - 1, adv = 0;
+      for (var j = 0; j < last; j++) adv += ms[j].width + gap;
+      return { letters: letters, ms: ms, left: -ms[0].actualBoundingBoxLeft, ink: adv + ms[last].actualBoundingBoxRight + ms[0].actualBoundingBoxLeft };
+    });
+    var asc = x.measureText("B").actualBoundingBoxAscent, desc = x.measureText("O").actualBoundingBoxDescent;
+    var lineH = asc + desc + 2 * lip, step = lineH + stroke * .6, tall = lineH + step * (lines.length - 1);
+    var wide = Math.max.apply(null, lines.map(function (l) { return l.ink; })) + 2 * lip;
+    var k = Math.min(avail / wide, vh * (hero ? .5 : .34) / tall);     // capped only on very flat windows
+    var boxW = wide * k, boxH = tall * k, x0 = (vw - boxW) / 2;
+    el.style.marginLeft = x0 - parseFloat(getComputedStyle(el.parentNode).paddingLeft) + "px"; el.style.width = boxW + "px"; el.style.height = boxH + "px";
+    var y0, dpr = Math.min(window.devicePixelRatio || 1, vw < 1000 ? 2 : 1.5);
+    if (hero) {
+      // pin the hero for the melt only if its content fits the window
+      root.classList.remove("melt");
+      if (!still && next && hero.offsetHeight <= vh + 1) root.classList.add("melt");
+      W = hero.clientWidth; H = hero.clientHeight; y0 = el.offsetTop;
+    } else {
+      y0 = Math.ceil(Math.max(16, stroke * k));                        // room for the shadow and the mouse
+      W = vw; H = Math.ceil(boxH) + 2 * y0;
+      cv.style.width = W + "px"; cv.style.height = H + "px"; cv.style.left = -x0 + "px"; cv.style.top = -y0 + "px";
+    }
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.viewport(0, 0, cv.width, cv.height);
 
-    var sc = Math.min(1, 1100 / W) * (W < 700 ? Math.min(dpr, 1100 / W) : 1);
+    var sc = Math.min(dpr, 1.5, Math.sqrt(7e5 / (W * H)));             // field resolution
     var fw = Math.round(W * sc), fh = Math.round(H * sc), n = fw * fh; c.width = fw; c.height = fh;
     x.font = WEIGHT + " " + 1000 * k * sc + "px " + FONT; x.fillStyle = "#fff"; x.textBaseline = "alphabetic";
-    var xx = x0 + (lip - left) * k, base = y0 + (lip + asc) * k;
-    letters.forEach(function (l, j) { x.fillText(l, xx * sc, base * sc); xx += (ms[j].width + gap) * k; });
+    lines.forEach(function (l, n) {
+      var xx = x0 + (lip - l.left) * k, base = y0 + (lip + asc + step * n) * k;
+      l.letters.forEach(function (ch, j) { x.fillText(ch, xx * sc, base * sc); xx += (l.ms[j].width + gap) * k; });
+    });
     var px = x.getImageData(0, 0, fw, fh).data, out = new Float32Array(n), inn = new Float32Array(n), f = new Float32Array(n);
     var rg = stroke * k * sc / 2;
     for (i = 0; i < n; i++) { var on = px[i * 4 + 3] > 127; out[i] = on ? 0 : 1e20; inn[i] = on ? 1e20 : 0; }
@@ -177,22 +188,27 @@
     gl.uniform1f(U.uK, 48 * half / 72);                                // same slope as on LITS at any size
   }
 
-  /* ── 4. mouse and loop (only while the hero is on screen) ─────── */
+  /* ── 4. mouse and loop (only while the title is on screen) ─────── */
   var m = [.5, .5], mm = [.5, .5], vel = [0, 0], force = 0, target = 0, lost = false, running = false, born = 0;
   function ease(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
   function progress() { return root.classList.contains("melt") ? Math.min(1, Math.max(0, window.scrollY / (1.5 * H))) : 0; }
-  function seen() { return !lost && window.scrollY < (root.classList.contains("melt") ? 1.5 * H : H); }
+  function seen() {
+    if (lost) return false;
+    if (hero) return window.scrollY < (root.classList.contains("melt") ? 1.5 * H : H);
+    var b = cv.getBoundingClientRect(); return b.bottom > 0 && b.top < window.innerHeight;
+  }
   // same timing as LITS: the name melts, the pool rises, the next slide surfaces from it
   function scene(pr) {
+    if (!hero) { gl.uniform1f(U.uDer, 0); gl.uniform1f(U.uNiv, -1); gl.uniform1f(U.uFade, 1); return; }
     var melt = root.classList.contains("melt"), out = ease(.68, .97, pr);
     gl.uniform1f(U.uDer, ease(0, .72, pr));
     gl.uniform1f(U.uNiv, -.08 + 1.25 * Math.pow(ease(.3, .9, pr), 1.3));
     gl.uniform1f(U.uFade, (still ? 1 : ease(0, 900, performance.now() - born)) * (1 - ease(.88, 1, pr)));
     ui.style.opacity = melt ? 1 - ease(0, .14, pr) : ""; ui.style.visibility = pr > .14 ? "hidden" : "";
-    if (now) { now.style.setProperty("--out", out.toFixed(3)); now.classList.toggle("done", out >= 1); }
+    if (next) { next.style.setProperty("--out", out.toFixed(3)); next.classList.toggle("done", out >= 1); }
   }
   function draw(t) {
-    scene(progress());
+    scene(hero ? progress() : 0);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform2f(U.uM, mm[0], mm[1]); gl.uniform2f(U.uVel, vel[0], vel[1]);
     gl.uniform1f(U.uT, t); gl.uniform1f(U.uF, force);
@@ -208,7 +224,7 @@
   }
   function play() { if (!running && seen() && !still) { running = true; requestAnimationFrame(frame); } }
   function start() {
-    h1.classList.add("gl"); root.classList.add("gl-on"); born = performance.now(); layout(); draw(0); play();
+    el.classList.add("gl"); cv.classList.add("on"); born = performance.now(); layout(); draw(0); play();
     window.addEventListener("scroll", play, { passive: true });
     var wait; window.addEventListener("resize", function () { clearTimeout(wait); wait = setTimeout(function () { layout(); draw(performance.now() / 1000); }, 120); });
     if (still) return;
@@ -219,9 +235,18 @@
     }, { passive: true });
     document.documentElement.addEventListener("mouseleave", function () { target = 0; });
   }
-  cv.addEventListener("webglcontextlost", function () { lost = true; h1.classList.remove("gl"); root.classList.remove("gl-on", "melt"); });
+  cv.addEventListener("webglcontextlost", function () { lost = true; el.classList.remove("gl"); cv.classList.remove("on"); if (hero) root.classList.remove("melt"); });
+  start();
+  }
+
+  function init() {
+    // the title first: the hero decides whether to pin itself with the page already laid out
+    var me = document.querySelector(".title-liquid"), h1 = document.querySelector(".name");
+    if (me) liquid(me, me.querySelector(".name-gl"), null);
+    if (h1) liquid(h1, document.querySelector(".hero > .name-gl"), document.querySelector(".hero"));
+  }
   // wait for the web font: the relief is built from it
   var go = document.fonts && document.fonts.load
-    ? Promise.race([document.fonts.load(WEIGHT + ' 200px "Inter Tight"', TEXT), new Promise(function (r) { setTimeout(r, 2500); })]) : Promise.resolve();
-  go.catch(function () {}).then(start);
+    ? Promise.race([document.fonts.load(WEIGHT + ' 200px "Inter Tight"', "BRUNO WHAT ABOUT ME"), new Promise(function (r) { setTimeout(r, 2500); })]) : Promise.resolve();
+  go.catch(function () {}).then(init);
 })();

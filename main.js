@@ -1,7 +1,7 @@
 /* Bruno Arnaiz Santamaría — portfolio
    1) EN/ES: the English text lives in the HTML; Spanish lives here.
    2) Ink dots around the cursor (same as the StudyFlow cockpit).
-   3) Reveal on scroll, hide past events, footer year. */
+   3) Reveal on scroll, footer year. */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -10,7 +10,7 @@
   /* ── 1. language ─────────────────────────────────────────────── */
   var ES = {
     "skip": "Saltar al contenido",
-    "nav.now": "Ahora",
+    "nav.me": "What about me",
     "nav.ventures": "Proyectos propios",
     "nav.oss": "Código abierto",
     "nav.how": "Cómo construyo",
@@ -28,15 +28,19 @@
     "hero.m3k": "Estado",
     "hero.m3v": "Buscando fundadores técnicos",
 
-    "now.title": "Ahora",
-    "now.stamp": "Actualizado: nov. 2026",
-    "now.k1": "Construyendo",
-    "now.building": "Volcado en dos proyectos que por dentro son iguales y por fuera muy distintos: <strong>Neuvora</strong>, para empresas, y <strong>StudyFlow</strong>, para estudiantes. Mismo stack y misma arquitectura; distinto cliente.",
-    "now.k2": "Explorando",
-    "now.exploring": "El problema al que siempre vuelvo: hacer convivir agentes de IA, cuyas respuestas son impredecibles, con la trazabilidad y la pulcritud que exigen una base de datos y todos los canales conectados a ella. Alrededor de esa idea: fine-tuning de modelos open source, agentes dentro de Edge Functions de Supabase y estrategias para que un AOS crezca sin convertirse en un almacén caótico de información.",
-    "now.k3": "Dónde encontrarme",
-    "now.events": "Me gustaría ir a más eventos de emprendedores y developers, donde conocer gente que comparta mis ambiciones e intereses.",
-    "now.meet": "¿Conoces alguno que merezca la pena? Cuéntamelo.",
+
+    "me.k1": "Estudio",
+    "me.t1": "Ciencia e Ingeniería de Datos",
+    "me.p1": "En la Universidad Rey Juan Carlos (URJC), en Madrid.",
+    "me.k2": "Experiencia",
+    "me.t2": "Tres años en administración",
+    "me.p2": "En un puesto de administrativo en Viper Suministros Industriales.",
+    "me.k3": "Builder",
+    "me.t3": "Sistemas operativos agénticos",
+    "me.p3": "Construyo sistemas que potencian la eficiencia de las empresas: agentes de IA que trabajan sobre una base de datos bien estructurada, con un panel de control encima.",
+    "me.k4": "Open source",
+    "me.t4": "Proyectos pequeños, a menudo",
+    "me.p4": "Cada poco tiempo publico un pequeño proyecto open source, como <a class=\"more\" href=\"#open-source\">agent-regression</a>, tests de regresión para agentes de IA.",
 
     "proj.title": "Proyectos propios",
     "proj.intro": "Lo que llevo yo. Dos proyectos, una arquitectura. Los dos son privados; te los enseño en directo encantado.",
@@ -203,7 +207,7 @@
   }, { passive: true });
   document.documentElement.addEventListener("mouseleave", function () { x = y = -999; paint(); });
 
-  /* ── 3. reveal, events, year ─────────────────────────────────── */
+  /* ── 3. reveal, year ─────────────────────────────────── */
   var items = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
@@ -215,16 +219,6 @@
   } else {
     items.forEach(function (el) { el.classList.add("in"); });
   }
-
-  var today = new Date(); today.setHours(0, 0, 0, 0);
-  var events = document.querySelectorAll(".event[data-end]");
-  var upcoming = 0;
-  events.forEach(function (ev) {
-    var end = new Date(ev.getAttribute("data-end") + "T23:59:59");
-    if (end < today) ev.hidden = true; else upcoming++;
-  });
-  var empty = document.querySelector(".events-empty");
-  if (empty && events.length && !upcoming) empty.hidden = false;
 
   var year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
