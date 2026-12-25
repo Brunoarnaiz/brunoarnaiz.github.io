@@ -157,9 +157,8 @@
     fitHero();
   }
 
-  /* hero: name always on one line filling the width; lede on one line on desktop */
+  /* hero: lede on one line on desktop (the name is drawn by name.js) */
   var hero = document.querySelector(".hero");
-  var nameEl = document.querySelector(".name");
   var ledeEl = document.querySelector(".lede");
   function fit(el, maxPx) {
     var cs = getComputedStyle(hero);
@@ -175,7 +174,6 @@
   }
   function fitHero() {
     if (!hero) return;
-    if (nameEl) fit(nameEl, 320);
     if (ledeEl) {
       if (window.innerWidth >= 760) fit(ledeEl, 34);
       else ledeEl.style.fontSize = "";

@@ -110,13 +110,15 @@ strong { font-weight: 600; }
   margin: 0 0 22px; display: inline-flex; align-items: center; gap: 12px;
   font: 500 13px/1 var(--f-mono); letter-spacing: .18em; text-transform: uppercase;
 }
-/* name: always one line, sized to fill the width (main.js fits it exactly;
-   the calc() is the no-JS approximation) */
+/* name: liquid porcelain drawn by name.js over this text (which stays as fallback) */
 .name {
-  margin: 0; align-self: flex-start; white-space: nowrap;
-  font: 400 calc((100vw - 2 * var(--gutter)) / 9.6)/.95 var(--f-display); letter-spacing: -0.025em;
+  position: relative; margin: 0; align-self: flex-start; white-space: nowrap;
+  font: 600 min(calc((100vw - 2 * var(--gutter)) / 3.6), 50vh)/.95 "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -0.02em; text-transform: uppercase;
 }
-.name em { font-style: italic; color: var(--muted); }
+.name-gl { position: absolute; left: 0; top: 0; max-width: none; display: none; pointer-events: none; }
+.name.gl .name-gl { display: block; }
+.name.gl .name-txt { position: absolute; opacity: 0; font-size: 16px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); font-size: 16px; }
 /* lede: one line on desktop (fitted by main.js), wraps on phones */
 .lede {
   margin: clamp(22px, 3vw, 40px) 0 0; max-width: 40ch;
