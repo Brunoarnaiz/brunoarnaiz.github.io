@@ -29,6 +29,11 @@
     "hero.m3v": "Buscando fundadores técnicos",
 
 
+    "me.s1": "Soy Bruno, tengo 21 años y me cuesta dejar las cosas a medio entender. Si algo me llama la atención, <mark>tiro del hilo</mark> hasta saber cómo funciona, sea un plano de ingeniería, un problema de matemáticas o los altavoces de casa.",
+    "me.s2": "Hace un par de años empecé a construir mis propios proyectos, casi siempre solo. He aprendido probando, equivocándome y volviendo a empezar, <mark>leyendo mucho</mark> y haciendo todas las preguntas que tenía, también las que suenan tontas.",
+    "me.s3": "Lo que me hace sentir vivo es conocer a <mark>gente que vive lo que hace</mark> y que me lo explique como yo explico lo mío. Puedo pasarme horas en una conversación así, y siempre salgo con ganas de probar algo nuevo.",
+    "me.s4": "Me gusta aprender cosas que pueda usar ese mismo día, echar una mano a los míos con lo que sé y <mark>apuntar un poco más alto</mark> de lo que parece razonable. Si tú también eres así, seguramente nos llevaremos bien.",
+    "me.ask": "Preguntas que he hecho de verdad",
     "me.k1": "Estudio",
     "me.p1": "Ciencia e Ingeniería de Datos en la Universidad Rey Juan Carlos.",
     "me.k2": "Experiencia",
