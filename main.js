@@ -18,8 +18,7 @@
     "nav.about": "Sobre mí",
     "nav.contact": "Contacto",
 
-    "hero.label": "Agentic OS developer",
-    "hero.lede": "Usuario avanzado de IA · construyendo sistemas operativos agénticos que ya usan pymes.",
+    "hero.lede": "Desarrollador full-stack y de ingeniería de datos: construyo sistemas operativos de IA escalables y trazables.",
     "hero.cta1": "Ver proyectos",
     "hero.cta2": "Contáctame",
     "hero.m1k": "Desde",
