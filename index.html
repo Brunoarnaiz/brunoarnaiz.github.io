@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600&family=Archivo:wght@400;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=16">
+<link rel="stylesheet" href="styles.css?v=21">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -72,7 +72,7 @@
   </div>
 
   <!-- ─────────── WHAT ABOUT ME ─────────── -->
-  <section class="sec" id="me" data-slide>
+  <section class="sec big" id="me" data-slide>
     <div class="wrap me">
       <h2 class="title-liquid" lang="en"><span class="name-txt">What about me</span><canvas class="name-gl" aria-hidden="true"></canvas></h2>
       <div class="facts">
@@ -92,6 +92,44 @@
           <h3 data-i18n="me.k4">Open source</h3>
           <p data-i18n="me.p4">I often extract small pieces of my own projects that I find interesting and that can be useful in many others, and I post them on my GitHub.</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── DATA ENGINEERING ─────────── -->
+  <section class="sec big" id="data" data-slide>
+    <div class="wrap me">
+      <h2 class="title-liquid" lang="en"><span class="name-txt">Data engineering</span><canvas class="name-gl" aria-hidden="true"></canvas></h2>
+      <div class="bento">
+        <article class="card tree">
+          <h3 data-i18n="de.k2">Programming</h3>
+          <p data-i18n="de.p2">Data structures and algorithms from scratch, in C++. The part of the degree I enjoy the most.</p>
+          <svg id="v-tree" viewBox="0 0 420 260" role="img" aria-label="Binary search tree"></svg>
+          <p class="note"><span id="v-tree-note" data-i18n="de.hint">Click a number and the tree finds it</span></p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="de.k1">Mathematics &amp; statistics</h3>
+          <p data-i18n="de.p1">Knowing whether a result is real or just chance.</p>
+          <svg id="v-bell" viewBox="0 0 300 100" aria-hidden="true"></svg>
+        </article>
+        <article class="card">
+          <h3 data-i18n="de.k3">Data science</h3>
+          <p data-i18n="de.p3">Exploring data in R and building models that predict.</p>
+          <svg id="v-fit" viewBox="0 0 300 104" aria-hidden="true"></svg>
+        </article>
+        <article class="card">
+          <h3 data-i18n="de.k4">Data engineering</h3>
+          <p data-i18n="de.p4">Designing databases and moving data reliably. The part I use in everything I build.</p>
+          <svg id="v-flow" viewBox="0 0 300 104" aria-hidden="true"></svg>
+        </article>
+        <article class="card books">
+          <h3 data-i18n="de.k5">Books that taught me the most</h3>
+          <div class="shelf">
+            <div class="book dark"><cite>Building LLM Powered Applications</cite><span>Valentina Alto</span></div>
+            <div class="book"><cite>Designing Data-Intensive Applications</cite><span>Martin Kleppmann</span></div>
+          </div>
+        </article>
+        <p class="card base" data-i18n="de.base">It’s the base of everything I build: an agent is only as good as <mark>the data underneath it.</mark></p>
       </div>
     </div>
   </section>
@@ -400,8 +438,9 @@
   </div>
 </footer>
 
-<script src="main.js?v=14"></script>
-<script src="name.js?v=13"></script>
-<script src="slides.js?v=13"></script>
+<script src="main.js?v=20"></script>
+<script src="name.js?v=20"></script>
+<script src="slides.js?v=20"></script>
+<script src="data.js?v=21"></script>
 </body>
 </html>

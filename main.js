@@ -38,6 +38,18 @@
     "me.k4": "Open source",
     "me.p4": "A menudo extraigo pequeñas partes de mis proyectos que me parecen interesantes y aplicables a muchos otros, y las publico en mi GitHub.",
 
+    "de.k1": "Matemáticas y estadística",
+    "de.p1": "Saber si un resultado es real o pura casualidad.",
+    "de.k2": "Programación",
+    "de.p2": "Estructuras de datos y algoritmos desde cero, en C++. Lo que más me gusta de la carrera.",
+    "de.k3": "Ciencia de datos",
+    "de.p3": "Explorar datos en R y construir modelos que predicen.",
+    "de.k4": "Ingeniería de datos",
+    "de.p4": "Diseñar bases de datos y mover datos de forma fiable. Lo que uso en todo lo que construyo.",
+    "de.k5": "Los libros que más me han enseñado",
+    "de.hint": "Pulsa un número y el árbol lo encuentra",
+    "de.base": "Es la base de todo lo que construyo: un agente es tan bueno como <mark>los datos que tiene debajo.</mark>",
+
     "proj.title": "Proyectos propios",
     "proj.intro": "Lo que llevo yo. Dos proyectos, una arquitectura. Los dos son privados; te los enseño en directo encantado.",
     "s.caption": "esquema ilustrativo",

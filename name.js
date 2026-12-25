@@ -240,13 +240,13 @@
   }
 
   function init() {
-    // the title first: the hero decides whether to pin itself with the page already laid out
-    var me = document.querySelector(".title-liquid"), h1 = document.querySelector(".name");
-    if (me) liquid(me, me.querySelector(".name-gl"), null);
+    // the other titles first: the hero decides whether to pin itself with the page already laid out
+    var h1 = document.querySelector(".name");
+    document.querySelectorAll(".title-liquid").forEach(function (t) { liquid(t, t.querySelector(".name-gl"), null); });
     if (h1) liquid(h1, document.querySelector(".hero > .name-gl"), document.querySelector(".hero"));
   }
   // wait for the web font: the relief is built from it
   var go = document.fonts && document.fonts.load
-    ? Promise.race([document.fonts.load(WEIGHT + ' 200px "Inter Tight"', "BRUNO WHAT ABOUT ME"), new Promise(function (r) { setTimeout(r, 2500); })]) : Promise.resolve();
+    ? Promise.race([document.fonts.load(WEIGHT + ' 200px "Inter Tight"', "BRUNO WHAT ABOUT ME DATA ENGINEERING"), new Promise(function (r) { setTimeout(r, 2500); })]) : Promise.resolve();
   go.catch(function () {}).then(init);
 })();
