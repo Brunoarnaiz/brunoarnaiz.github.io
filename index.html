@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600&display=swap">
-<link rel="stylesheet" href="styles.css?v=2">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -52,8 +52,11 @@
 <main id="main">
 
   <!-- ─────────── HERO ─────────── -->
-  <section class="hero wrap" id="top">
-    <h1 class="name reveal" style="--d:1"><span class="name-txt">Bruno</span><span class="sr"> Arnaiz Santamaría</span><canvas class="name-gl" aria-hidden="true"></canvas></h1>
+  <div class="stage">
+  <section class="hero wrap" id="top" data-slide>
+    <canvas class="name-gl" aria-hidden="true"></canvas>
+    <h1 class="name reveal" style="--d:1"><span class="name-txt">Bruno</span><span class="sr"> Arnaiz Santamaría</span></h1>
+    <div class="hero-ui">
     <p class="lede reveal" style="--d:2" data-i18n="hero.lede">Data engineering and full-stack developer: building scalable and traceable AI operating systems.</p>
     <div class="cta reveal" style="--d:3">
       <a class="btn btn-solid" href="#projects" data-i18n="hero.cta1">See projects</a>
@@ -64,10 +67,12 @@
       <div><dt data-i18n="hero.m2k">Studying</dt><dd data-i18n="hero.m2v">Data Science &amp; Engineering · URJC</dd></div>
       <div><dt data-i18n="hero.m3k">Status</dt><dd><span class="pulse" aria-hidden="true"></span><span data-i18n="hero.m3v">Looking for technical founders</span></dd></div>
     </dl>
+    </div>
   </section>
+  </div>
 
   <!-- ─────────── 00 NOW ─────────── -->
-  <section class="sec" id="now">
+  <section class="sec" id="now" data-slide>
     <div class="wrap sec-grid">
       <header class="sec-head reveal">
         <span class="idx">00 /</span>
@@ -96,7 +101,7 @@
   </section>
 
   <!-- ─────────── 01 VENTURES ─────────── -->
-  <section class="sec" id="projects">
+  <section class="sec" id="projects" data-slide>
     <div class="wrap sec-grid">
       <header class="sec-head reveal">
         <span class="idx">01 /</span>
@@ -176,6 +181,19 @@
           </div>
         </article>
 
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" data-slide>
+    <div class="wrap sec-grid">
+      <header class="sec-head reveal">
+        <span class="idx">01 /</span>
+        <h2 data-i18n="proj.title">Ventures</h2>
+        <p class="stamp" data-i18n="proj.intro">What I run. Two ventures, one architecture. Both private — happy to show them live.</p>
+      </header>
+      <div class="sec-body projects">
+
         <!-- StudyFlow -->
         <article class="project reveal">
           <figure class="p-visual">
@@ -236,7 +254,7 @@
   </section>
 
   <!-- ─────────── 02 OPEN SOURCE ─────────── -->
-  <section class="sec" id="open-source">
+  <section class="sec" id="open-source" data-slide>
     <div class="wrap sec-grid">
       <header class="sec-head reveal">
         <span class="idx">02 /</span>
@@ -273,7 +291,7 @@
   </section>
 
   <!-- ─────────── 03 HOW I BUILD ─────────── -->
-  <section class="sec" id="how">
+  <section class="sec" id="how" data-slide>
     <div class="wrap sec-grid">
       <header class="sec-head reveal">
         <span class="idx">03 /</span>
@@ -288,6 +306,17 @@
           </div>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" data-slide>
+    <div class="wrap sec-grid">
+      <header class="sec-head reveal">
+        <span class="idx">03 /</span>
+        <h2 data-i18n="how.title">How I build</h2>
+      </header>
+      <div class="sec-body">
         <p class="pieces reveal" data-i18n="how.pieces">agents ⇄ database ⇄ control panel</p>
 
         <div class="formula reveal" role="group" aria-label="The formula">
@@ -308,7 +337,7 @@
   </section>
 
   <!-- ─────────── 04 STACK ─────────── -->
-  <section class="sec" id="stack">
+  <section class="sec" id="stack" data-slide>
     <div class="wrap sec-grid">
       <header class="sec-head reveal">
         <span class="idx">04 /</span>
@@ -330,7 +359,7 @@
   </section>
 
   <!-- ─────────── 05 ABOUT ─────────── -->
-  <section class="sec" id="about">
+  <section class="sec" id="about" data-slide>
     <div class="wrap sec-grid">
       <header class="sec-head reveal">
         <span class="idx">05 /</span>
@@ -347,7 +376,7 @@
   </section>
 
   <!-- ─────────── 06 CONTACT ─────────── -->
-  <section class="sec" id="contact">
+  <section class="sec" id="contact" data-slide>
     <div class="wrap sec-grid">
       <header class="sec-head reveal">
         <span class="idx">06 /</span>
@@ -375,7 +404,8 @@
   </div>
 </footer>
 
-<script src="main.js?v=3"></script>
-<script src="name.js"></script>
+<script src="main.js?v=6"></script>
+<script src="name.js?v=6"></script>
+<script src="slides.js?v=6"></script>
 </body>
 </html>

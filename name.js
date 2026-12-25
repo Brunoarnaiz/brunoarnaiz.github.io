@@ -48,7 +48,7 @@
   var FS = [
     "precision highp float;",
     "varying vec2 v;",
-    "uniform sampler2D uH; uniform vec2 uFS, uRes, uM, uVel; uniform float uT, uF, uAA, uK, uLip; uniform vec2 uSh;",
+    "uniform sampler2D uH; uniform vec2 uFS, uRes, uM, uVel; uniform float uT, uF, uAA, uK, uLip; uniform vec2 uSh; uniform float uDer, uNiv, uTop, uFade;",
     "float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }",
     "float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f);",
     "  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x), mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x), f.y); }",
@@ -58,24 +58,34 @@
     "  float a = texture2D(uH,(i0+vec2(.5,.5))/uFS).r, b = texture2D(uH,(i0+vec2(1.5,.5))/uFS).r;",
     "  float c = texture2D(uH,(i0+vec2(.5,1.5))/uFS).r, d = texture2D(uH,(i0+vec2(1.5,1.5))/uFS).r;",
     "  return mix(mix(a,b,fr.x), mix(c,d,fr.x), fr.y); }",
-    // x = height, y = distance to the centre of the stroke (1 = edge of the glyph)
-    "vec2 relief(vec2 p){",
+    // melting: every column hangs from the top of the word with its own stretch, like wax
+    "float melt(vec2 q){",
+    "  if (uDer < .001) return field(q);",
+    "  float c1 = noise(vec2(q.x*7.5, 3.1)), c2 = noise(vec2(q.x*2.6, 7.7));",
+    "  float st = uDer*uDer*(.25 + 2.4*c1*c2 + .9*c2);",
+    "  float dist = field(vec2(q.x, uTop - (uTop - q.y + uDer*uDer*.06)/(1.+st)));",
+    "  return dist*(1. + .45*uDer*smoothstep(0., .5, uTop - q.y)); }",
+    // x = height, y = distance to the centre of the stroke (1 = edge of the glyph), z = puddle
+    "vec3 relief(vec2 p){",
     "  vec2 asp = vec2(uRes.x/uRes.y, 1.), d = (p-uM)*asp;",
-    "  float f = exp(-dot(d,d)/.09)*uF;",
-    "  vec2 q = p - uVel*f*.07 - (p-uM)*f*.09;",
-    "  q += .0035*vec2(sin(p.y*8.+uT*.45)/asp.x, cos(p.x*6.+uT*.37));",
-    "  float dist = field(q);",
-    "  float tube = sqrt(max(0., 1.-dist*dist)) + .18*exp(-pow((dist-1.)/.35, 2.));",
+    "  float f = exp(-dot(d,d)/.045)*uF;",
+    "  vec2 q = p - uVel*f*.08 - (p-uM)*f*.11;",
+    "  q += .0025*vec2(sin(p.y*8.+uT*.45), cos(p.x*6.+uT*.37));",
+    "  float dist = melt(q);",
+    "  float tube = (sqrt(max(0., 1.-dist*dist)) + .18*exp(-pow((dist-1.)/.35, 2.)))*(1.-.5*uDer);",
+    "  float wx = q.x*min(1., asp.x/1.8);                 // same ripples on a narrow screen",
+    "  float wave = .010*sin(wx*11.+uT*1.3) + .007*sin(wx*27.-uT*1.9) + .02*(noise(vec2(wx*5., uT*.25))-.5);",
+    "  float pool = 1. - smoothstep(uNiv+wave-.028, uNiv+wave+.006, q.y);",
     "  vec2 w = p*asp*.62;",
     "  float waves = fbm(w + vec2(uT*.018, -uT*.013) + .8*fbm(w*1.2 - uT*.008));",
-    "  return vec2(tube*.55 + waves*.42 + f*.16, dist); }",
+    "  return vec3(max(tube, pool*1.02)*.55 + waves*.42 + f*.16, dist, pool); }",
     "void main(){",
-    "  vec2 px = 3./uRes, c = relief(v);",
-    "  float alpha = 1. - smoothstep(uLip-uAA, uLip+uAA, c.y);",
+    "  vec2 px = 3./uRes; vec3 c = relief(v);",
+    "  float alpha = max(1. - smoothstep(uLip-uAA, uLip+uAA, c.y), smoothstep(.02, .12, c.z));",
     // soft shadow on the paper, down and to the right
-    "  float sd = field(v + vec2(-uSh.x, uSh.y));",
+    "  float sd = melt(v + vec2(-uSh.x, uSh.y));",
     "  float shadow = .30*(1.-smoothstep(uLip-.5, uLip+.75, sd));",
-    "  if (alpha <= 0.) { gl_FragColor = vec4(0.,0.,0.,shadow); return; }",
+    "  if (alpha <= 0.) { gl_FragColor = vec4(0.,0.,0.,shadow*uFade); return; }",
     "  float hx = relief(v+vec2(px.x,0.)).x - relief(v-vec2(px.x,0.)).x;",
     "  float hy = relief(v+vec2(0.,px.y)).x - relief(v-vec2(0.,px.y)).x;",
     "  vec3 n = normalize(vec3(-hx*uK, -hy*uK, 1.)), r = reflect(vec3(0.,0.,-1.), n);",
@@ -94,7 +104,7 @@
     "  col += vec3(1.)*s1*.8;",
     "  col += (hash(v*uRes + fract(uT)) - .5)/255.*2.;",
     "  col = clamp(col, 0., 1.);",
-    "  gl_FragColor = vec4(col*alpha, alpha + shadow*(1.-alpha)); }"
+    "  gl_FragColor = vec4(col*alpha, alpha + shadow*(1.-alpha))*uFade; }"
   ].join("\n");
   function shader(type, src) {
     var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
@@ -111,15 +121,18 @@
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
   [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]
     .forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p[0], p[1]); });
-  var U = {}; ["uFS", "uRes", "uM", "uVel", "uT", "uF", "uAA", "uK", "uLip", "uSh"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
+  var U = {}; ["uFS", "uRes", "uM", "uVel", "uT", "uF", "uAA", "uK", "uLip", "uSh", "uDer", "uNiv", "uTop", "uFade"].forEach(function (n) { U[n] = gl.getUniformLocation(pr, n); });
   gl.uniform1f(U.uLip, LIP);
 
-  /* ── 3. layout: edge to edge of the screen ────────────────────── */
-  var W = 0, H = 0, lastW = 0;
+  /* ── 3. layout: the canvas covers the hero; the word goes edge to edge ─ */
+  var root = document.documentElement, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var now = document.querySelector("#now .sec-grid"), ui = document.querySelector(".hero-ui");
+  var W = 0, H = 0, lastW = 0, lastH = 0;
   function layout() {
-    var vw = document.documentElement.clientWidth, side = Math.max(6, vw * .01), avail = vw - 2 * side;
-    if (vw === lastW) return;
-    lastW = vw;
+    var vw = root.clientWidth, vh = window.innerHeight, side = Math.max(6, vw * .01), avail = vw - 2 * side;
+    // phones resize the viewport when the URL bar hides: ignore height-only changes there
+    if (vw === lastW && (vh === lastH || vw < 760)) return;
+    lastW = vw; lastH = vh;
 
     var c = document.createElement("canvas"), x = c.getContext("2d"), letters = TEXT.split("");
     x.font = WEIGHT + " 1000px " + FONT;
@@ -130,20 +143,21 @@
     for (i = 0; i < last; i++) adv += ms[i].width + gap;
     var left = -ms[0].actualBoundingBoxLeft, right = adv + ms[last].actualBoundingBoxRight;
     var asc = ms[0].actualBoundingBoxAscent, desc = Math.max.apply(null, ms.map(function (m) { return m.actualBoundingBoxDescent; }));
-    var k = avail / (right - left + 2 * lip);
+    var k = Math.min(avail / (right - left + 2 * lip), vh * .5 / (asc + desc + 2 * lip));   // capped only on very flat windows
     var boxW = (right - left + 2 * lip) * k, boxH = (asc + desc + 2 * lip) * k;
-    var bleed = Math.ceil(Math.max(14, stroke * k * .7));              // room for the mouse to pull the letters
-    W = Math.ceil(boxW) + 2 * bleed; H = Math.ceil(boxH) + 2 * bleed;
-
-    h1.style.marginLeft = side - parseFloat(getComputedStyle(hero).paddingLeft) + "px"; h1.style.width = boxW + "px"; h1.style.height = boxH + "px";
-    cv.style.width = W + "px"; cv.style.height = H + "px"; cv.style.left = cv.style.top = -bleed + "px";
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var x0 = (vw - boxW) / 2;
+    h1.style.marginLeft = x0 - parseFloat(getComputedStyle(hero).paddingLeft) + "px"; h1.style.width = boxW + "px"; h1.style.height = boxH + "px";
+    // pin the hero for the melt only if its content fits the window
+    root.classList.remove("melt");
+    if (!still && now && hero.offsetHeight <= vh + 1) root.classList.add("melt");
+    W = hero.clientWidth; H = hero.clientHeight;
+    var y0 = h1.offsetTop, dpr = Math.min(window.devicePixelRatio || 1, W < 1000 ? 2 : 1.5);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.viewport(0, 0, cv.width, cv.height);
 
     var sc = Math.min(1, 1100 / W) * (W < 700 ? Math.min(dpr, 1100 / W) : 1);
     var fw = Math.round(W * sc), fh = Math.round(H * sc), n = fw * fh; c.width = fw; c.height = fh;
     x.font = WEIGHT + " " + 1000 * k * sc + "px " + FONT; x.fillStyle = "#fff"; x.textBaseline = "alphabetic";
-    var xx = bleed + (lip - left) * k, base = bleed + (lip + asc) * k;
+    var xx = x0 + (lip - left) * k, base = y0 + (lip + asc) * k;
     letters.forEach(function (l, j) { x.fillText(l, xx * sc, base * sc); xx += (ms[j].width + gap) * k; });
     var px = x.getImageData(0, 0, fw, fh).data, out = new Float32Array(n), inn = new Float32Array(n), f = new Float32Array(n);
     var rg = stroke * k * sc / 2;
@@ -157,30 +171,45 @@
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, fw, fh, 0, gl.LUMINANCE, gl.FLOAT, f);
     var half = stroke * k * dpr / 2;                                   // half stroke in device pixels
     gl.uniform2f(U.uFS, fw, fh); gl.uniform2f(U.uRes, cv.width, cv.height);
+    gl.uniform1f(U.uTop, 1 - (y0 - stroke * k * .3) / H);
     gl.uniform2f(U.uSh, .22 * half / cv.width, .42 * half / cv.height);
     gl.uniform1f(U.uAA, .9 / half);
     gl.uniform1f(U.uK, 48 * half / 72);                                // same slope as on LITS at any size
   }
 
   /* ── 4. mouse and loop (only while the hero is on screen) ─────── */
-  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var m = [.5, .5], mm = [.5, .5], vel = [0, 0], force = 0, target = 0, visible = true, running = false;
+  var m = [.5, .5], mm = [.5, .5], vel = [0, 0], force = 0, target = 0, lost = false, running = false, born = 0;
+  function ease(a, b, x) { var t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+  function progress() { return root.classList.contains("melt") ? Math.min(1, Math.max(0, window.scrollY / (1.5 * H))) : 0; }
+  function seen() { return !lost && window.scrollY < (root.classList.contains("melt") ? 1.5 * H : H); }
+  // same timing as LITS: the name melts, the pool rises, the next slide surfaces from it
+  function scene(pr) {
+    var melt = root.classList.contains("melt"), out = ease(.68, .97, pr);
+    gl.uniform1f(U.uDer, ease(0, .72, pr));
+    gl.uniform1f(U.uNiv, -.08 + 1.25 * Math.pow(ease(.3, .9, pr), 1.3));
+    gl.uniform1f(U.uFade, (still ? 1 : ease(0, 900, performance.now() - born)) * (1 - ease(.88, 1, pr)));
+    ui.style.opacity = melt ? 1 - ease(0, .14, pr) : ""; ui.style.visibility = pr > .14 ? "hidden" : "";
+    if (now) { now.style.setProperty("--out", out.toFixed(3)); now.classList.toggle("done", out >= 1); }
+  }
   function draw(t) {
+    scene(progress());
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform2f(U.uM, mm[0], mm[1]); gl.uniform2f(U.uVel, vel[0], vel[1]);
     gl.uniform1f(U.uT, t); gl.uniform1f(U.uF, force);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
-  function frame(now) {
-    if (!visible) { running = false; return; }
+  function frame(ms) {
+    if (!seen()) { running = false; draw(ms / 1000); return; }
     var nx = mm[0] + (m[0] - mm[0]) * .08, ny = mm[1] + (m[1] - mm[1]) * .08;
     vel = [vel[0] * .9 + (nx - mm[0]) * 2.2, vel[1] * .9 + (ny - mm[1]) * 2.2];
     var mag = Math.hypot(vel[0], vel[1]); if (mag > .35) vel = [vel[0] * .35 / mag, vel[1] * .35 / mag];
     mm = [nx, ny]; force += (target - force) * .05;
-    draw(now / 1000); requestAnimationFrame(frame);
+    draw(ms / 1000); requestAnimationFrame(frame);
   }
-  function play() { if (!running && visible && !still) { running = true; requestAnimationFrame(frame); } }
+  function play() { if (!running && seen() && !still) { running = true; requestAnimationFrame(frame); } }
   function start() {
-    layout(); draw(0); h1.classList.add("gl"); play();
+    h1.classList.add("gl"); root.classList.add("gl-on"); born = performance.now(); layout(); draw(0); play();
+    window.addEventListener("scroll", play, { passive: true });
     var wait; window.addEventListener("resize", function () { clearTimeout(wait); wait = setTimeout(function () { layout(); draw(performance.now() / 1000); }, 120); });
     if (still) return;
     window.addEventListener("pointermove", function (e) {
@@ -189,9 +218,8 @@
       m = [(e.clientX - b.left) / b.width, 1 - (e.clientY - b.top) / b.height]; target = 1;
     }, { passive: true });
     document.documentElement.addEventListener("mouseleave", function () { target = 0; });
-    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; play(); }).observe(cv);
   }
-  cv.addEventListener("webglcontextlost", function () { visible = false; h1.classList.remove("gl"); });
+  cv.addEventListener("webglcontextlost", function () { lost = true; h1.classList.remove("gl"); root.classList.remove("gl-on", "melt"); });
   // wait for the web font: the relief is built from it
   var go = document.fonts && document.fonts.load
     ? Promise.race([document.fonts.load(WEIGHT + ' 200px "Inter Tight"', TEXT), new Promise(function (r) { setTimeout(r, 2500); })]) : Promise.resolve();
