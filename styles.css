@@ -306,20 +306,22 @@ html:not(.js) .time li { opacity: 1; }
 .build .story h3 { margin: 0; font-weight: 600; font-size: clamp(1.3rem, min(2.1vw, 4.1vh), 2.6rem); line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
 .build .story p { font-size: clamp(14px, min(1.2vw, 2.35vh), 21px); }
 .build .story .btn { font-family: inherit; font-weight: 600; }
-.card.dbase { background: var(--fg); overflow: hidden; }
+.card.dbase { background: var(--fg); overflow: hidden; cursor: pointer; }
 .dbase svg { margin-top: 0; user-select: none; -webkit-user-select: none; }
-.dbase text { font-size: 14px; text-anchor: start; fill: #fff; }
-.dbase .head { fill: #9A9CA5; font-size: 12px; }
-.dbase .row rect { fill: #26272C; stroke: transparent; stroke-width: 2; transition: fill .3s, stroke .3s; }
-.dbase .row.empty rect { fill: transparent; stroke: #37383E; stroke-dasharray: 4 6; }
-.dbase .row.read rect { stroke: #fff; } .dbase .row.write rect { stroke: var(--lime); }
-.dbase .what { font-weight: 600; } .dbase .sign { fill: #B6B8C0; opacity: 0; transition: opacity .4s, fill .4s; } .dbase .sign.on { opacity: 1; } .dbase .signed .sign { fill: var(--lime); }
-.dbase .way { fill: none; stroke: #303137; stroke-width: 2; transition: stroke .3s; } .dbase .way.read { stroke: #8A8B93; } .dbase .way.write { stroke: #8FA32E; }
-.dbase .d-read { fill: #fff; } .dbase .d-write { fill: var(--lime); }
-.dbase .bot { cursor: pointer; } .dbase .disc { fill: #26272C; stroke: #4A4B52; stroke-width: 2; transition: fill .3s; } .dbase .bot:hover .disc { fill: #3A3B42; }
-.dbase .ring { fill: none; stroke: var(--lime); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: 1; transform: rotate(-90deg); }
-.dbase .face { fill: #8A8B93; transition: fill .3s; } .dbase .bot.on .face { fill: #fff; } .dbase .ant { stroke: #8A8B93; stroke-width: 2; } .dbase .eye { fill: #111; }
-.dbase .bot .job-t { text-anchor: middle; font-size: 12.5px; fill: #9A9CA5; transition: fill .3s; } .dbase .bot.on .job-t { fill: #fff; }
+.dbase text { font-size: 13px; text-anchor: start; fill: #fff; }
+.dbase .way { fill: none; stroke: #45464D; stroke-width: 1.6; stroke-dasharray: 1; transition: stroke .3s; } .dbase .way.one { stroke-width: 3; }
+.dbase .way.ask, .dbase .way.read { stroke: #9A9CA5; } .dbase .way.write { stroke: #8FA32E; }
+.dbase circle.ask, .dbase circle.read { fill: #fff; } .dbase circle.write { fill: var(--lime); }
+.dbase .disc { fill: #26272C; stroke: #55565E; stroke-width: 2; transition: stroke .3s; } .dbase .on .disc { stroke: var(--lime); }
+.dbase .face { fill: #8A8B93; transition: fill .3s; } .dbase .on .face, .dbase .who .face { fill: #fff; } .dbase .ant { stroke: #8A8B93; stroke-width: 2; } .dbase .eye { fill: #111; }
+.dbase .job-t { text-anchor: middle; font-size: 12px; fill: #B6B8C0; } .dbase .on .job-t { fill: #fff; }
+.dbase .hub-t { text-anchor: middle; font-size: 21px; font-weight: 700; letter-spacing: -.01em; transition: fill .3s; } .dbase .hub.on .disc { fill: var(--lime); } .dbase .hub.on .hub-t { fill: #111; }
+.dbase .hub .disc { transition: fill .3s, stroke .3s; } .dbase .halo { fill: var(--lime); opacity: 0; } .dbase .hub.on .halo { animation: halo 1.8s ease-out infinite; }
+@keyframes halo { from { opacity: .35; transform: scale(1); } to { opacity: 0; transform: scale(1.5); } }
+.dbase .box { fill: #26272C; stroke: #3A3B42; stroke-width: 1.6; transition: stroke .3s; } .dbase .tab.read .box { stroke: #fff; } .dbase .tab.write .box { stroke: var(--lime); }
+.dbase .what { font-weight: 600; font-size: 12.5px; } .dbase .sign { font-size: 11px; fill: var(--lime); opacity: 0; transition: opacity .3s; } .dbase .bone { fill: #45464D; transition: opacity .3s, fill .3s; }
+.dbase .tab.write .bone { fill: var(--lime); } .dbase .signed .sign { opacity: 1; } .dbase .signed .bone { opacity: 0; }
+.dbase .say rect { fill: #fff; } .dbase .say text { fill: #111; font-size: 13.5px; font-weight: 500; } .dbase .say.back rect { fill: var(--lime); } .dbase .say { transition: opacity .25s; }
 .card.dbase .note { min-height: 1.4em; margin-top: clamp(6px, 1.4vh, 14px); text-align: center; color: #fff; font-weight: 500; }
 .steps { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.6vw, 48px); margin: 0; padding: 0; list-style: none; }
 .steps li { position: relative; padding-top: clamp(12px, 2.2vh, 22px); }
@@ -328,8 +330,8 @@ html:not(.js) .time li { opacity: 1; }
 .steps h3 { display: inline-block; margin: 0 0 0 -.1em; padding: .08em .4em .12em; border-radius: 99px; font-weight: 600; font-size: clamp(1.1rem, min(1.55vw, 3.1vh), 2rem); line-height: 1.15; letter-spacing: -0.02em; transition: background .3s, transform .4s var(--ease); transform: translateX(-.3em); }
 .steps .on h3 { background: var(--lime); transform: none; }
 .steps p { margin: clamp(3px, .8vh, 8px) 0 0; font-size: clamp(13.5px, min(1vw, 2vh), 18px); line-height: 1.4; color: #3A3B40; text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 8 4 4; }
-@media (max-width: 900px) { .build { grid-template-columns: 1fr; } .build .story h3 { font-size: 1.6rem; } .card.dbase svg { flex: none; height: auto; aspect-ratio: 620 / 262; } .steps p { font-size: 15.5px; } }
-@media (max-width: 640px) { .steps { grid-template-columns: 1fr; } .steps h3 { font-size: 1.3rem; } .card.dbase svg { aspect-ratio: 400 / 262; } }
+@media (max-width: 900px) { .build { grid-template-columns: 1fr; } .build .story h3 { font-size: 1.6rem; } .card.dbase svg { flex: none; height: auto; aspect-ratio: 720 / 270; } .steps p { font-size: 15.5px; } }
+@media (max-width: 640px) { .steps { grid-template-columns: 1fr; } .steps h3 { font-size: 1.3rem; } .card.dbase svg { aspect-ratio: 400 / 390; } .dbase .what { font-size: 11px; } .dbase .what, .dbase .sign { text-anchor: middle; } .dbase .say text { font-size: 12px; } }
 @media (min-width: 901px) and (max-height: 760px) { #lits { padding-top: calc(var(--bar-h) + 14px); } }
 
 /* ── projects ── */
