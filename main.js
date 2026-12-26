@@ -114,8 +114,8 @@
   };
 
   var META = {
-    en: { desc: "Advanced AI user building agentic operating systems already in use at small businesses. Data Science & Engineering student in Madrid." },
-    es: { desc: "Usuario avanzado de IA construyendo sistemas operativos agénticos que ya usan pymes. Estudiante de Ciencia e Ingeniería de Datos en Madrid." }
+    en: { desc: "Data engineering and full-stack developer in Madrid. I build scalable and traceable AI operating systems, and LITS, a project by a student for students." },
+    es: { desc: "Desarrollador full-stack y de ingeniería de datos en Madrid. Construyo sistemas operativos de IA escalables y trazables, y LITS, un proyecto de un estudiante para estudiantes." }
   };
 
   var nodes = Array.prototype.slice.call(document.querySelectorAll("[data-i18n]"));
