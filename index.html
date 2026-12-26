@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600&family=Archivo:wght@400;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=29">
+<link rel="stylesheet" href="styles.css?v=32">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -35,7 +35,7 @@
     <a class="mark" href="#top">bruno arnaiz</a>
     <nav class="nav" aria-label="Sections">
       <a href="#me" data-i18n="nav.me">What about me</a>
-      <a href="#projects" data-i18n="nav.ventures">Ventures</a>
+      <a href="#lits" data-i18n="nav.ventures">Ventures</a>
       <a href="#open-source" data-i18n="nav.oss">Open source</a>
       <a href="#how" data-i18n="nav.how">How I build</a>
       <a href="#stack" data-i18n="nav.stack">Stack</a>
@@ -59,7 +59,7 @@
     <div class="hero-ui">
     <p class="lede reveal" style="--d:2" data-i18n="hero.lede">Data engineering and full-stack developer: building scalable and traceable AI operating systems.</p>
     <div class="cta reveal" style="--d:3">
-      <a class="btn btn-solid" href="#projects" data-i18n="hero.cta1">See projects</a>
+      <a class="btn btn-solid" href="#lits" data-i18n="hero.cta1">See projects</a>
       <a class="btn btn-line" href="#contact" data-i18n="hero.cta2">Contact me</a>
     </div>
     <dl class="meta reveal" style="--d:4">
@@ -171,13 +171,37 @@
     </div>
   </section>
 
+  <!-- ─────────── BUILDING ─────────── -->
+  <section class="sec big" id="lits" data-slide>
+    <div class="wrap me">
+      <h2 class="title-liquid" lang="en"><span class="name-txt">Building</span><canvas class="name-gl" aria-hidden="true"></canvas></h2>
+      <div class="xp build">
+        <div class="story">
+          <h3 data-i18n="bd.k">LITS, a project by a student for students</h3>
+          <p data-i18n="bd.p1">Learning Infrastructure for Teachers and Students: an ecosystem that keeps all the information of your course up to date and in order, from the first notes to the exam.</p>
+          <p data-i18n="bd.p2">Underneath is my thesis on how to build: <mark>databases designed for AI agents to read and write.</mark> First I organise the information, then come the agents.</p>
+          <a class="btn btn-solid" href="https://web-lits.vercel.app/" target="_blank" rel="noopener" data-i18n="bd.link">Visit LITS ↗</a>
+        </div>
+        <div class="card dbase" aria-hidden="true">
+          <svg id="v-db" viewBox="0 0 620 262"></svg>
+          <p class="note" id="v-db-note"></p>
+        </div>
+        <ol class="steps" id="v-steps">
+          <li><h3 data-i18n="bd.k1">Read</h3><p data-i18n="bd.t1">Each table is designed around the agent that will use it, so it finds what it needs without guessing.</p></li>
+          <li><h3 data-i18n="bd.k2">Write</h3><p data-i18n="bd.t2">Its work goes back to the database, in its own place. That is where the next agent starts.</p></li>
+          <li><h3 data-i18n="bd.k3">Leave a trace</h3><p data-i18n="bd.t3">Every row says who wrote it and when. However much it grows, I can follow what happened.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
   <!-- ─────────── 01 VENTURES ─────────── -->
   <section class="sec" id="projects" data-slide>
     <div class="wrap sec-grid">
       <header class="sec-head reveal">
         <span class="idx">01 /</span>
         <h2 data-i18n="proj.title">Ventures</h2>
-        <p class="stamp" data-i18n="proj.intro">What I run. Two ventures, one architecture. Both private — happy to show them live.</p>
+        <p class="stamp" data-i18n="proj.intro">The same architecture, for businesses. It’s private, but I’m happy to show it live.</p>
       </header>
       <div class="sec-body projects">
 
@@ -256,74 +280,6 @@
     </div>
   </section>
 
-  <section class="sec" id="lits" data-slide>
-    <div class="wrap sec-grid">
-      <header class="sec-head reveal">
-        <span class="idx">01 /</span>
-        <h2 data-i18n="proj.title">Ventures</h2>
-        <p class="stamp" data-i18n="proj.intro">What I run. Two ventures, one architecture. Both private — happy to show them live.</p>
-      </header>
-      <div class="sec-body projects">
-
-        <!-- StudyFlow -->
-        <article class="project reveal">
-          <figure class="p-visual">
-            <svg viewBox="0 0 520 300" role="img" aria-labelledby="s2t">
-              <title id="s2t" data-i18n="s2.title">StudyFlow: course material goes into one database; LITS, the tutor agent, reads it and answers through several channels.</title>
-              <g class="flows">
-                <path class="flow" d="M140 70 C170 70 166 150 192 150"/>
-                <path class="flow" d="M140 150 L192 150"/>
-                <path class="flow" d="M140 230 C170 230 166 150 192 150"/>
-                <path class="flow" d="M280 150 L314 150"/>
-                <path class="flow" d="M384 150 C402 150 400 90 420 90"/>
-                <path class="flow" d="M384 150 L420 150"/>
-                <path class="flow" d="M384 150 C402 150 400 210 420 210"/>
-              </g>
-              <g class="boxes">
-                <rect x="16" y="50" width="124" height="40" rx="6"/><text x="78" y="75" data-i18n="s2.m1">notes</text>
-                <rect x="16" y="130" width="124" height="40" rx="6"/><text x="78" y="155" data-i18n="s2.m2">syllabi</text>
-                <rect x="16" y="210" width="124" height="40" rx="6"/><text x="78" y="235" data-i18n="s2.m3">exercises</text>
-              </g>
-              <g class="db">
-                <path d="M192 110 v80 a44 12 0 0 0 88 0 v-80"/>
-                <ellipse cx="236" cy="110" rx="44" ry="12"/>
-                <path class="thin" d="M192 137 a44 12 0 0 0 88 0"/>
-                <path class="thin" d="M192 163 a44 12 0 0 0 88 0"/>
-                <text x="236" y="226" class="cap" data-i18n="s1.db">database</text>
-              </g>
-              <g class="lits">
-                <circle cx="349" cy="150" r="35"/>
-                <text x="349" y="148" class="lits-name">LITS</text>
-                <text x="349" y="164" class="lits-sub" data-i18n="s2.tutor">tutor</text>
-              </g>
-              <g class="boxes ch">
-                <rect x="420" y="73" width="84" height="34" rx="17"/><text x="462" y="94">web</text>
-                <rect x="420" y="133" width="84" height="34" rx="17"/><text x="462" y="154">Telegram</text>
-                <rect x="420" y="193" width="84" height="34" rx="17"/><text x="462" y="214" data-i18n="s2.c3">notebook</text>
-              </g>
-              <text x="16" y="292" class="caption" data-i18n="s.caption">illustrative schematic</text>
-            </svg>
-          </figure>
-          <div class="p-body">
-            <div class="p-intro">
-              <h3 class="p-name">StudyFlow</h3>
-              <p class="p-tag" data-i18n="p2.tag">The university virtual classroom of the future.</p>
-              <p class="p-what" data-i18n="p2.what">A virtual classroom with AI built in natively. It goes deep on many fronts: handwriting, note-taking, exercise generation, precise progress tracking — and <strong>LITS</strong>, an agent that works as a personal tutor, reachable from several channels with instant access to all course material: notes, syllabi and exercises.</p>
-            </div>
-            <dl class="spec">
-              <div><dt data-i18n="k.part">My part</dt><dd data-i18n="p2.part">All of it, end to end.</dd></div>
-              <div><dt data-i18n="k.stack">Stack</dt><dd data-i18n="p2.stack">Same stack as Neuvora · Supabase (Postgres + Edge Functions) · Vercel · Telegram</dd></div>
-              <div><dt data-i18n="k.result">Result</dt><dd data-i18n="p2.result">Business plan done. Goal: a pilot running at a university by September 2027.</dd></div>
-              <div><dt data-i18n="k.status">Status</dt><dd><span class="state dev" aria-hidden="true"></span><span data-i18n="p2.status">In development, with real test users (free of charge) who help me polish it.</span></dd></div>
-              <div><dt data-i18n="k.link">Link</dt><dd data-i18n="p2.link">No public link yet.</dd></div>
-            </dl>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
   <!-- ─────────── 02 OPEN SOURCE ─────────── -->
   <section class="sec" id="open-source" data-slide>
     <div class="wrap sec-grid">
@@ -373,7 +329,7 @@
           <p class="opener" data-i18n="how.p1">If you’ve made it this far, something caught your eye. Here’s the big picture: how an agentic operating system really works when it’s designed from day one to integrate AI natively.</p>
           <div class="cols">
           <p data-i18n="how.p2">First, you lay out on paper all the information you’ll handle — down to the least significant field. Separately, you list every process that people or programs do today and that AI can genuinely take over. With that, you can build the database tables and the agents that read from and write to them. That way, no matter how much the database grows or how much time passes, the agents leave a trace of their work, and the AI can understand where the business is heading — its strengths and its weak spots.</p>
-          <p data-i18n="how.p3">That’s why Neuvora and StudyFlow are technically the same thing: same stack, same structure, different customer. Neuvora is for business owners; StudyFlow is for students.</p>
+          <p data-i18n="how.p3">That’s why Neuvora and LITS are technically the same thing: same stack, same structure, different customer. Neuvora is for business owners; LITS is for students.</p>
           </div>
         </div>
 
@@ -475,11 +431,12 @@
   </div>
 </footer>
 
-<script src="main.js?v=30"></script>
-<script src="name.js?v=20"></script>
+<script src="main.js?v=31"></script>
+<script src="name.js?v=33"></script>
 <script src="slides.js?v=20"></script>
 <script src="data.js?v=21"></script>
 <script src="me.js?v=24"></script>
 <script src="exp.js?v=29"></script>
+<script src="build.js?v=32"></script>
 </body>
 </html>

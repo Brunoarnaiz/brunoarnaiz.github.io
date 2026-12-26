@@ -148,8 +148,10 @@
     var lineH = asc + desc + 2 * lip, step = lineH + stroke * .6, tall = lineH + step * (lines.length - 1);
     var wide = Math.max.apply(null, lines.map(function (l) { return l.ink; })) + 2 * lip;
     var k = Math.min(avail / wide, vh * (hero ? .5 : .34) / tall);     // capped only on very flat windows
-    var boxW = wide * k, boxH = tall * k, x0 = (vw - boxW) / 2;
-    el.style.marginLeft = x0 - parseFloat(getComputedStyle(el.parentNode).paddingLeft) + "px"; el.style.width = boxW + "px"; el.style.height = boxH + "px";
+    var pad = parseFloat(getComputedStyle(el.parentNode).paddingLeft), full = k;
+    if (!hero && vw >= 760 && words.length < 2) k = Math.min(k, Math.min(vw * .096, vh * .175) / lineH);   // a short word keeps the letter size of the long titles
+    var boxW = wide * k, boxH = tall * k, x0 = k < full && boxW < vw * .8 ? pad - lip * k : (vw - boxW) / 2;
+    el.style.marginLeft = x0 - pad + "px"; el.style.width = boxW + "px"; el.style.height = boxH + "px";
     var y0, dpr = Math.min(window.devicePixelRatio || 1, vw < 1000 ? 2 : 1.5);
     if (hero) {
       // pin the hero for the melt only if its content fits the window
