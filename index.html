@@ -3,26 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bruno Arnaiz Santamaría — Agentic OS developer</title>
-<meta name="description" content="Advanced AI user building agentic operating systems already in use at small businesses. Data Science &amp; Engineering student in Madrid.">
+<title>Bruno Arnaiz Santamaría · Data engineering &amp; full-stack developer</title>
+<meta name="description" content="Data engineering and full-stack developer in Madrid. I build scalable and traceable AI operating systems, and LITS, a project by a student for students.">
 <meta name="theme-color" content="#ffffff">
-<meta property="og:title" content="Bruno Arnaiz Santamaría — Agentic OS developer">
-<meta property="og:description" content="Advanced AI user building agentic operating systems already in use at small businesses.">
+<meta property="og:title" content="Bruno Arnaiz Santamaría · Data engineering &amp; full-stack developer">
+<meta property="og:description" content="Data engineering and full-stack developer in Madrid. I build scalable and traceable AI operating systems, and LITS, a project by a student for students.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://brunoarnaiz.github.io/">
-<meta property="og:image" content="https://brunoarnaiz.github.io/og-image.png">
+<meta property="og:image" content="https://brunoarnaiz.github.io/og-bruno.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Bruno Arnaiz Santamaría — Agentic OS developer. Advanced AI user building agentic operating systems already in use at small businesses.">
+<meta property="og:image:alt" content="BRUNO in liquid porcelain letters. Data engineering and full-stack developer: building scalable and traceable AI operating systems.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Bruno Arnaiz Santamaría — Agentic OS developer">
-<meta name="twitter:description" content="Advanced AI user building agentic operating systems already in use at small businesses.">
-<meta name="twitter:image" content="https://brunoarnaiz.github.io/og-image.png">
+<meta name="twitter:title" content="Bruno Arnaiz Santamaría · Data engineering &amp; full-stack developer">
+<meta name="twitter:description" content="Data engineering and full-stack developer in Madrid. I build scalable and traceable AI operating systems, and LITS, a project by a student for students.">
+<meta name="twitter:image" content="https://brunoarnaiz.github.io/og-bruno.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E0E10'/%3E%3Ccircle cx='23' cy='9' r='4' fill='%23C6EB2F'/%3E%3Ctext x='6' y='24' font-family='Georgia,serif' font-size='17' fill='%23fff'%3Eb%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@600&family=Archivo:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=45">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -34,12 +34,10 @@
   <div class="wrap bar-in">
     <a class="mark" href="#top">bruno arnaiz</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#now" data-i18n="nav.now">Now</a>
-      <a href="#projects" data-i18n="nav.ventures">Ventures</a>
+      <a href="#me" data-i18n="nav.me">What about me</a>
+      <a href="#lits" data-i18n="nav.building">Building</a>
       <a href="#open-source" data-i18n="nav.oss">Open source</a>
       <a href="#how" data-i18n="nav.how">How I build</a>
-      <a href="#stack" data-i18n="nav.stack">Stack</a>
-      <a href="#about" data-i18n="nav.about">About</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
     <div class="lang" role="group" aria-label="Language / Idioma">
@@ -52,12 +50,14 @@
 <main id="main">
 
   <!-- ─────────── HERO ─────────── -->
-  <section class="hero wrap" id="top">
-    <p class="label reveal" style="--d:0"><span class="sq" aria-hidden="true"></span><span data-i18n="hero.label">Agentic OS developer</span></p>
-    <h1 class="name reveal" style="--d:1">Bruno Arnaiz <em>Santamaría</em></h1>
-    <p class="lede reveal" style="--d:2" data-i18n="hero.lede">Advanced AI user · building agentic operating systems already in use at small businesses.</p>
+  <div class="stage">
+  <section class="hero wrap" id="top" data-slide>
+    <canvas class="name-gl" aria-hidden="true"></canvas>
+    <h1 class="name reveal" style="--d:1"><span class="name-txt">Bruno</span><span class="sr"> Arnaiz Santamaría</span></h1>
+    <div class="hero-ui">
+    <p class="lede reveal" style="--d:2" data-i18n="hero.lede">Data engineering and full-stack developer: building scalable and traceable AI operating systems.</p>
     <div class="cta reveal" style="--d:3">
-      <a class="btn btn-solid" href="#projects" data-i18n="hero.cta1">See projects</a>
+      <a class="btn btn-solid" href="#lits" data-i18n="hero.cta1">See projects</a>
       <a class="btn btn-line" href="#contact" data-i18n="hero.cta2">Contact me</a>
     </div>
     <dl class="meta reveal" style="--d:4">
@@ -65,304 +65,205 @@
       <div><dt data-i18n="hero.m2k">Studying</dt><dd data-i18n="hero.m2v">Data Science &amp; Engineering · URJC</dd></div>
       <div><dt data-i18n="hero.m3k">Status</dt><dd><span class="pulse" aria-hidden="true"></span><span data-i18n="hero.m3v">Looking for technical founders</span></dd></div>
     </dl>
+    </div>
+  </section>
+  </div>
+
+  <!-- ─────────── WHAT ABOUT ME ─────────── -->
+  <section class="sec big" id="me" data-slide>
+    <div class="wrap me">
+      <h2 class="title-liquid" lang="en"><span class="name-txt">What about me</span><canvas class="name-gl" aria-hidden="true"></canvas></h2>
+      <div class="intro">
+        <div class="story">
+          <p data-i18n="me.s1">I’m Bruno, I’m 21 and I find it hard to leave things half understood. If something catches my attention, <mark>I pull the thread</mark> until I know how it works, whether it’s an engineering drawing, a maths problem or the speakers at home.</p>
+          <p data-i18n="me.s2">I started building my own projects a couple of years ago, mostly on my own. I learned by trying, getting it wrong and starting again, by <mark>reading a lot</mark>, and by asking every question I had, including the ones that sound silly.</p>
+          <p data-i18n="me.s3">What makes me feel alive is meeting <mark>people who live for what they do</mark>, and hearing them explain it the way I explain mine. I can spend hours in a conversation like that, and I always leave wanting to try something new.</p>
+          <p data-i18n="me.s4">I like learning things I can use the same day, helping the people around me with what I know, and <mark>aiming a bit higher</mark> than seems reasonable. If you’re like that too, we’ll probably get along.</p>
+        </div>
+        <div class="card ask" id="v-ask">
+          <h3 data-i18n="me.ask">Questions on my mind lately</h3>
+          <ul id="v-ask-log" aria-hidden="true"></ul>
+        </div>
+        <article class="card fact">
+          <h3 data-i18n="me.k1">Studying</h3>
+          <p data-i18n="me.p1">Data Science &amp; Engineering at Universidad Rey Juan Carlos.</p>
+        </article>
+        <article class="card fact">
+          <h3 data-i18n="me.k2">Experience</h3>
+          <p data-i18n="me.p2">Three years in an administrative role at Viper Suministros Industriales.</p>
+        </article>
+        <article class="card fact">
+          <h3 data-i18n="me.k3">Building</h3>
+          <p data-i18n="me.p3">Scalable agentic operating systems that help companies become more effective and reach their full potential.</p>
+        </article>
+        <article class="card fact">
+          <h3 data-i18n="me.k4">Open source</h3>
+          <p data-i18n="me.p4">I often extract small pieces of my own projects that I find interesting and that can be useful in many others, and I post them on my GitHub.</p>
+        </article>
+      </div>
+    </div>
   </section>
 
-  <!-- ─────────── 00 NOW ─────────── -->
-  <section class="sec" id="now">
-    <div class="wrap sec-grid">
-      <header class="sec-head reveal">
-        <span class="idx">00 /</span>
-        <h2 data-i18n="now.title">Now</h2>
-        <p class="stamp" data-i18n="now.stamp">Updated Nov 2026</p>
-      </header>
-      <div class="sec-body">
-        <div class="now-grid">
-          <article class="now-item reveal">
-            <h3 class="k" data-i18n="now.k1">Building</h3>
-            <p data-i18n="now.building">Focused on two projects that are identical under the hood and very different on the outside: <strong>Neuvora</strong>, for businesses, and <strong>StudyFlow</strong>, for students. Same stack, same architecture — different customer.</p>
-          </article>
-          <article class="now-item reveal">
-            <h3 class="k" data-i18n="now.k2">Exploring</h3>
-            <p data-i18n="now.exploring">The problem I keep coming back to: making AI agents — whose outputs are inherently unpredictable — coexist with the traceability and rigor that a database, and every channel connected to it, demand. Around that core: fine-tuning open-source models, running agents inside Supabase Edge Functions, and strategies that let an AOS grow without turning into a chaotic pile of data.</p>
-          </article>
-        </div>
+  <!-- ─────────── DATA ENGINEERING ─────────── -->
+  <section class="sec big" id="data" data-slide>
+    <div class="wrap me">
+      <h2 class="title-liquid" lang="en"><span class="name-txt">Data engineering</span><canvas class="name-gl" aria-hidden="true"></canvas></h2>
+      <div class="bento">
+        <article class="card tree">
+          <h3 data-i18n="de.k2">Programming</h3>
+          <p data-i18n="de.p2">Data structures and algorithms from scratch, in C++. The part of the degree I enjoy the most.</p>
+          <svg id="v-tree" viewBox="0 0 420 260" role="img" aria-label="Binary search tree"></svg>
+          <p class="note"><span id="v-tree-note" data-i18n="de.hint">Click a number and the tree finds it</span></p>
+        </article>
+        <article class="card">
+          <h3 data-i18n="de.k1">Mathematics &amp; statistics</h3>
+          <p data-i18n="de.p1">Knowing whether a result is real or just chance.</p>
+          <svg id="v-bell" viewBox="0 0 300 100" aria-hidden="true"></svg>
+        </article>
+        <article class="card">
+          <h3 data-i18n="de.k3">Data science</h3>
+          <p data-i18n="de.p3">Exploring data in R and building models that predict.</p>
+          <svg id="v-fit" viewBox="0 0 300 104" aria-hidden="true"></svg>
+        </article>
+        <article class="card">
+          <h3 data-i18n="de.k4">Data engineering</h3>
+          <p data-i18n="de.p4">Designing databases and moving data reliably. The part I use in everything I build.</p>
+          <svg id="v-flow" viewBox="0 0 300 104" aria-hidden="true"></svg>
+        </article>
+        <article class="card books">
+          <h3 data-i18n="de.k5">Books that taught me the most</h3>
+          <div class="shelf">
+            <img class="book" src="img/book-llm.webp" width="579" height="650" alt="Building LLM Powered Applications, Valentina Alto">
+            <img class="book" src="img/book-ddia.webp" width="579" height="650" alt="Designing Data-Intensive Applications, Martin Kleppmann and Chris Riccomini (Spanish edition)">
+          </div>
+        </article>
+        <p class="card base" data-i18n="de.base">It’s the base of everything I build: an agent is only as good as <mark>the data underneath it.</mark></p>
+      </div>
+    </div>
+  </section>
 
-        <div class="events reveal">
-          <h3 class="k" data-i18n="now.k3">Where to find me</h3>
-          <p data-i18n="now.events">I’d like to go to more events for founders and developers, where I can meet people who share my ambitions and interests.</p>
-          <p class="note" data-i18n="now.meet">Know a good one? Tell me about it.</p>
+  <!-- ─────────── WORK EXPERIENCE ─────────── -->
+  <section class="sec big" id="experience" data-slide>
+    <div class="wrap me">
+      <h2 class="title-liquid" lang="en"><span class="name-txt">Work experience</span><canvas class="name-gl" aria-hidden="true"></canvas></h2>
+      <div class="xp">
+        <div class="story">
+          <p data-i18n="xp.s1">I’ve spent three years in an administrative role at Viper Suministros Industriales, and I’m very grateful for that job. It helped me understand that how a company works goes far beyond the product it sells or the service it offers.</p>
+          <p data-i18n="xp.s2">What matters most is how the people inside it work. You can have the best product in the world, but <mark>the chain breaks at its weakest link.</mark></p>
+        </div>
+        <div class="card net" aria-hidden="true">
+          <svg id="v-net" viewBox="0 0 640 220"></svg>
+          <p class="note" id="v-net-note"></p>
+        </div>
+        <div class="time" id="v-time">
+          <svg aria-hidden="true"></svg>
+          <ol>
+            <li><time data-i18n="xp.d1">December 2023</time><h3 data-i18n="xp.k1">My first day at Viper</h3><p data-i18n="xp.p1">I start in an administrative role and get to know a company from the inside.</p></li>
+            <li><time data-i18n="xp.d2">A year ago</time><h3 data-i18n="xp.k2">I want something of my own</h3><p data-i18n="xp.p2">Grateful as I am, I get tired of working for someone else and start imagining my own businesses.</p></li>
+            <li><time data-i18n="xp.d3">January 2026</time><h3 data-i18n="xp.k3">I get into agentic AI</h3><p data-i18n="xp.p3">I start with Clawdbot, the project now known as OpenClaw.</p></li>
+            <li><time data-i18n="xp.d4">Summer 2026</time><h3 data-i18n="xp.k4">Work, work, work</h3><p data-i18n="xp.p4">I work non-stop and close projects with a couple of clients, who now use my agentic operating system.</p></li>
+            <li><time data-i18n="xp.d5">Today</time><h3 data-i18n="xp.k5">LITS, my own project</h3><p data-i18n="xp.p5">I’ve been designing it since summer 2026. <a href="#lits">See it further down ↓</a></p></li>
+          </ol>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ─────────── 01 VENTURES ─────────── -->
-  <section class="sec" id="projects">
-    <div class="wrap sec-grid">
-      <header class="sec-head reveal">
-        <span class="idx">01 /</span>
-        <h2 data-i18n="proj.title">Ventures</h2>
-        <p class="stamp" data-i18n="proj.intro">What I run. Two ventures, one architecture. Both private — happy to show them live.</p>
-      </header>
-      <div class="sec-body projects">
-
-        <!-- Neuvora AOS -->
-        <article class="project reveal">
-          <figure class="p-visual">
-            <svg viewBox="0 0 520 300" role="img" aria-labelledby="s1t">
-              <title id="s1t" data-i18n="s1.title">Neuvora AOS: business departments feed one database; agents read and write to it; a control panel with human review on top.</title>
-              <g class="flows">
-                <path class="flow" d="M140 50 C170 50 166 150 192 150"/>
-                <path class="flow" d="M140 115 C166 115 170 150 192 150"/>
-                <path class="flow" d="M140 180 C166 180 170 150 192 150"/>
-                <path class="flow" d="M140 245 C170 245 166 150 192 150"/>
-                <path class="flow" d="M280 150 C304 150 304 85 322 85"/>
-                <path class="flow" d="M280 150 L322 150"/>
-                <path class="flow" d="M280 150 C304 150 304 215 322 215"/>
-                <path class="flow" d="M358 85 C382 85 380 150 400 150"/>
-                <path class="flow" d="M358 150 L400 150"/>
-                <path class="flow" d="M358 215 C382 215 380 150 400 150"/>
-                <path class="flow soft" d="M452 195 L452 229"/>
-              </g>
-              <g class="boxes">
-                <rect x="16" y="30" width="124" height="40" rx="6"/><text x="78" y="55" data-i18n="s1.d1">acquisition</text>
-                <rect x="16" y="95" width="124" height="40" rx="6"/><text x="78" y="120" data-i18n="s1.d2">sales</text>
-                <rect x="16" y="160" width="124" height="40" rx="6"/><text x="78" y="185" data-i18n="s1.d3">operations</text>
-                <rect x="16" y="225" width="124" height="40" rx="6"/><text x="78" y="250" data-i18n="s1.d4">support</text>
-              </g>
-              <g class="db">
-                <path d="M192 110 v80 a44 12 0 0 0 88 0 v-80"/>
-                <ellipse cx="236" cy="110" rx="44" ry="12"/>
-                <path class="thin" d="M192 137 a44 12 0 0 0 88 0"/>
-                <path class="thin" d="M192 163 a44 12 0 0 0 88 0"/>
-                <text x="236" y="226" class="cap" data-i18n="s1.db">database</text>
-              </g>
-              <g class="agents">
-                <circle cx="340" cy="85" r="18"/><text x="340" y="89">a1</text>
-                <circle cx="340" cy="150" r="18"/><text x="340" y="154">a2</text>
-                <circle cx="340" cy="215" r="18"/><text x="340" y="219">a3</text>
-                <text x="340" y="256" class="cap" data-i18n="s1.agents">agents</text>
-              </g>
-              <g class="panel">
-                <rect x="400" y="105" width="104" height="90" rx="8"/>
-                <rect class="bar-a" x="414" y="121" width="58" height="6" rx="3"/>
-                <rect class="bar-b" x="414" y="135" width="76" height="6" rx="3"/>
-                <rect class="col" x="414" y="166" width="10" height="17" rx="2"/>
-                <rect class="col" x="430" y="158" width="10" height="25" rx="2"/>
-                <rect class="col hi" x="446" y="150" width="10" height="33" rx="2"/>
-                <rect class="col" x="462" y="161" width="10" height="22" rx="2"/>
-                <rect class="col" x="478" y="155" width="10" height="28" rx="2"/>
-                <text x="452" y="94" class="cap" data-i18n="s1.panel">control panel</text>
-              </g>
-              <g class="human">
-                <circle cx="452" cy="244" r="14"/><path d="M445 244 l5 5 l9 -10"/>
-                <text x="452" y="280" class="cap" data-i18n="s1.human">human review</text>
-              </g>
-              <text x="16" y="292" class="caption" data-i18n="s.caption">illustrative schematic</text>
-            </svg>
-          </figure>
-          <div class="p-body">
-            <div class="p-intro">
-              <h3 class="p-name">Neuvora <span>AOS</span></h3>
-              <p class="p-tag" data-i18n="p1.tag">Agentic operating systems for real businesses.</p>
-              <p class="p-what" data-i18n="p1.what">I find businesses and analyze them as a full loop, end to end — from acquiring a customer to selling the product. I automate as much as possible, down to a few human supervision steps, and deliver the result as an application.</p>
-            </div>
-            <dl class="spec">
-              <div><dt data-i18n="k.part">My part</dt><dd data-i18n="p1.part">I start by mapping the business into departments and design the database around where each agent will read and write. Then I build the agents one by one, with special care for the traceability of every run and each agent’s guardrails.</dd></div>
-              <div><dt data-i18n="k.stack">Stack</dt><dd data-i18n="p1.stack">Supabase (Postgres + Edge Functions) · Vercel (deploy + AI Gateway) · Docker on Debian · Python · TypeScript</dd></div>
-              <div><dt data-i18n="k.result">Result</dt><dd data-i18n="p1.result">In production: a private civil-service exam syllabus platform, custom-built for a client.</dd></div>
-              <div><dt data-i18n="k.status">Status</dt><dd><span class="state live" aria-hidden="true"></span><span data-i18n="p1.status">Systems in production, more in development.</span></dd></div>
-              <div><dt data-i18n="k.link">Link</dt><dd><a class="more" href="#contact" data-i18n="p1.link">Private client systems · live demo on request →</a></dd></div>
-            </dl>
-          </div>
-        </article>
-
-        <!-- StudyFlow -->
-        <article class="project reveal">
-          <figure class="p-visual">
-            <svg viewBox="0 0 520 300" role="img" aria-labelledby="s2t">
-              <title id="s2t" data-i18n="s2.title">StudyFlow: course material goes into one database; LITS, the tutor agent, reads it and answers through several channels.</title>
-              <g class="flows">
-                <path class="flow" d="M140 70 C170 70 166 150 192 150"/>
-                <path class="flow" d="M140 150 L192 150"/>
-                <path class="flow" d="M140 230 C170 230 166 150 192 150"/>
-                <path class="flow" d="M280 150 L314 150"/>
-                <path class="flow" d="M384 150 C402 150 400 90 420 90"/>
-                <path class="flow" d="M384 150 L420 150"/>
-                <path class="flow" d="M384 150 C402 150 400 210 420 210"/>
-              </g>
-              <g class="boxes">
-                <rect x="16" y="50" width="124" height="40" rx="6"/><text x="78" y="75" data-i18n="s2.m1">notes</text>
-                <rect x="16" y="130" width="124" height="40" rx="6"/><text x="78" y="155" data-i18n="s2.m2">syllabi</text>
-                <rect x="16" y="210" width="124" height="40" rx="6"/><text x="78" y="235" data-i18n="s2.m3">exercises</text>
-              </g>
-              <g class="db">
-                <path d="M192 110 v80 a44 12 0 0 0 88 0 v-80"/>
-                <ellipse cx="236" cy="110" rx="44" ry="12"/>
-                <path class="thin" d="M192 137 a44 12 0 0 0 88 0"/>
-                <path class="thin" d="M192 163 a44 12 0 0 0 88 0"/>
-                <text x="236" y="226" class="cap" data-i18n="s1.db">database</text>
-              </g>
-              <g class="lits">
-                <circle cx="349" cy="150" r="35"/>
-                <text x="349" y="148" class="lits-name">LITS</text>
-                <text x="349" y="164" class="lits-sub" data-i18n="s2.tutor">tutor</text>
-              </g>
-              <g class="boxes ch">
-                <rect x="420" y="73" width="84" height="34" rx="17"/><text x="462" y="94">web</text>
-                <rect x="420" y="133" width="84" height="34" rx="17"/><text x="462" y="154">Telegram</text>
-                <rect x="420" y="193" width="84" height="34" rx="17"/><text x="462" y="214" data-i18n="s2.c3">notebook</text>
-              </g>
-              <text x="16" y="292" class="caption" data-i18n="s.caption">illustrative schematic</text>
-            </svg>
-          </figure>
-          <div class="p-body">
-            <div class="p-intro">
-              <h3 class="p-name">StudyFlow</h3>
-              <p class="p-tag" data-i18n="p2.tag">The university virtual classroom of the future.</p>
-              <p class="p-what" data-i18n="p2.what">A virtual classroom with AI built in natively. It goes deep on many fronts: handwriting, note-taking, exercise generation, precise progress tracking — and <strong>LITS</strong>, an agent that works as a personal tutor, reachable from several channels with instant access to all course material: notes, syllabi and exercises.</p>
-            </div>
-            <dl class="spec">
-              <div><dt data-i18n="k.part">My part</dt><dd data-i18n="p2.part">All of it, end to end.</dd></div>
-              <div><dt data-i18n="k.stack">Stack</dt><dd data-i18n="p2.stack">Same stack as Neuvora · Supabase (Postgres + Edge Functions) · Vercel · Telegram</dd></div>
-              <div><dt data-i18n="k.result">Result</dt><dd data-i18n="p2.result">Business plan done. Goal: a pilot running at a university by September 2027.</dd></div>
-              <div><dt data-i18n="k.status">Status</dt><dd><span class="state dev" aria-hidden="true"></span><span data-i18n="p2.status">In development, with real test users (free of charge) who help me polish it.</span></dd></div>
-              <div><dt data-i18n="k.link">Link</dt><dd data-i18n="p2.link">No public link yet.</dd></div>
-            </dl>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ─────────── 02 OPEN SOURCE ─────────── -->
-  <section class="sec" id="open-source">
-    <div class="wrap sec-grid">
-      <header class="sec-head reveal">
-        <span class="idx">02 /</span>
-        <h2 data-i18n="oss.title">Open source</h2>
-        <p class="stamp" data-i18n="oss.intro">Small public repos: clone them, read the code, run them.</p>
-      </header>
-      <div class="sec-body projects">
-
-        <!-- agent-regression -->
-        <article class="project reveal">
-          <figure class="p-visual p-shot">
-            <a href="https://github.com/Brunoarnaiz/agent-regression" target="_blank" rel="noopener">
-              <img src="img/agent-regression.png" width="1033" height="241" loading="lazy"
-                   alt="Terminal output of agent-regression on Claude: with prompt v2 the order-lookup case regresses from 2/2 to 0/2 because the lookup_order tool is no longer called.">
-            </a>
-            <figcaption data-i18n="o1.cap">A real run on Claude: a prompt tweak meant to cut costs made the agent stop looking up orders. Only the tool check caught it.</figcaption>
-          </figure>
-          <div class="p-body">
-            <div class="p-intro">
-              <h3 class="p-name">agent-regression</h3>
-              <p class="p-tag" data-i18n="o1.tag">Regression tests for AI agents.</p>
-              <p class="p-what" data-i18n="o1.what">Change a prompt, a model or a tool and find out what you broke before your users do. Test cases live in a YAML file; every run is compared against a saved baseline, so you see what regressed and what got fixed — with an exit code your CI understands. It checks what the agent <em>does</em> (the tools it calls), not only what it says.</p>
-            </div>
-            <dl class="spec">
-              <div><dt data-i18n="k.stack">Stack</dt><dd>Python · YAML · pytest · GitHub Actions · Claude API</dd></div>
-              <div><dt data-i18n="k.status">Status</dt><dd><span class="state live" aria-hidden="true"></span><span data-i18n="o1.status">Public · MIT license · tests passing on <span class="nowrap">Python 3.10–3.13</span></span></dd></div>
-              <div><dt data-i18n="k.link">Link</dt><dd><a class="more" href="https://github.com/Brunoarnaiz/agent-regression" target="_blank" rel="noopener">github.com/Brunoarnaiz/agent-regression ↗</a></dd></div>
-            </dl>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ─────────── 03 HOW I BUILD ─────────── -->
-  <section class="sec" id="how">
-    <div class="wrap sec-grid">
-      <header class="sec-head reveal">
-        <span class="idx">03 /</span>
-        <h2 data-i18n="how.title">How I build</h2>
-      </header>
-      <div class="sec-body">
-        <div class="manifesto reveal">
-          <p class="opener" data-i18n="how.p1">If you’ve made it this far, something caught your eye. Here’s the big picture: how an agentic operating system really works when it’s designed from day one to integrate AI natively.</p>
-          <div class="cols">
-          <p data-i18n="how.p2">First, you lay out on paper all the information you’ll handle — down to the least significant field. Separately, you list every process that people or programs do today and that AI can genuinely take over. With that, you can build the database tables and the agents that read from and write to them. That way, no matter how much the database grows or how much time passes, the agents leave a trace of their work, and the AI can understand where the business is heading — its strengths and its weak spots.</p>
-          <p data-i18n="how.p3">That’s why Neuvora and StudyFlow are technically the same thing: same stack, same structure, different customer. Neuvora is for business owners; StudyFlow is for students.</p>
-          </div>
+  <!-- ─────────── BUILDING ─────────── -->
+  <section class="sec big" id="lits" data-slide>
+    <div class="wrap me">
+      <h2 class="title-liquid" lang="en"><span class="name-txt">Building</span><canvas class="name-gl" aria-hidden="true"></canvas></h2>
+      <div class="xp build">
+        <div class="story">
+          <h3 data-i18n="bd.k">LITS, a project by a student for students</h3>
+          <p data-i18n="bd.p1">Learning Infrastructure for Teachers and Students: an ecosystem that keeps all the information of your course up to date and in order, from the first notes to the exam.</p>
+          <p data-i18n="bd.p2">Underneath is my thesis on how to build: <mark>databases designed for AI agents to read and write.</mark> First I organise the information, then come the agents.</p>
+          <a class="btn btn-solid" href="https://web-lits.vercel.app/" target="_blank" rel="noopener" data-i18n="bd.link">Visit LITS ↗</a>
         </div>
-
-        <p class="pieces reveal" data-i18n="how.pieces">agents ⇄ database ⇄ control panel</p>
-
-        <div class="formula reveal" role="group" aria-label="The formula">
-          <span class="grp"><span class="term" data-i18n="f.t1">a well-structured database</span></span>
-          <span class="grp"><span class="op" aria-hidden="true">+</span><span class="term" data-i18n="f.t2">agents that read &amp; write to it</span></span>
-          <span class="grp"><span class="op" aria-hidden="true">+</span><span class="term" data-i18n="f.t3">rules &amp; traceability</span></span>
-          <span class="grp"><span class="op" aria-hidden="true">=</span><span class="term result" data-i18n="f.t4">a real AI employee</span></span>
+        <div class="card dbase" aria-hidden="true">
+          <svg id="v-db" viewBox="0 0 720 270"></svg>
+          <p class="note" id="v-db-note"></p>
         </div>
-
-        <h3 class="k reveal" data-i18n="how.rulesk">Three rules I build by</h3>
-        <ol class="rules">
-          <li class="reveal"><span class="n">01</span><p data-i18n="r1">Plan first, code second.</p></li>
-          <li class="reveal"><span class="n">02</span><p data-i18n="r2">No agent ships to production until the traceability of its runs is verified.</p></li>
-          <li class="reveal"><span class="n">03</span><p data-i18n="r3">Commit, commit, commit — never put off till tomorrow what you can commit today.</p></li>
+        <ol class="steps" id="v-steps">
+          <li><h3 data-i18n="bd.k1">Read</h3><p data-i18n="bd.t1">Each table is designed around the agent that will use it, so it finds what it needs without guessing.</p></li>
+          <li><h3 data-i18n="bd.k2">Write</h3><p data-i18n="bd.t2">Its work goes back to the database, in its own place. That is where the next agent starts.</p></li>
+          <li><h3 data-i18n="bd.k3">Leave a trace</h3><p data-i18n="bd.t3">Every row says who wrote it and when. However much it grows, I can follow what happened.</p></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- ─────────── 04 STACK ─────────── -->
-  <section class="sec" id="stack">
-    <div class="wrap sec-grid">
-      <header class="sec-head reveal">
-        <span class="idx">04 /</span>
-        <h2 data-i18n="stack.title">Stack</h2>
-        <p class="stamp" data-i18n="stack.intro">What I actually use, not everything I’ve touched.</p>
-      </header>
-      <div class="sec-body">
-        <div class="stack">
-          <div class="row reveal"><h3 data-i18n="st.k1">Languages</h3><p data-i18n="st.v1">Python <i>(local agents)</i> · TypeScript / JavaScript <i>(Edge Functions &amp; web)</i> · SQL · R</p></div>
-          <div class="row reveal"><h3 data-i18n="st.k2">AI &amp; agents</h3><p data-i18n="st.v2">Closed models via Vercel AI Gateway · open-source models with Ollama <i>(Llama 3 8B, Qwen 8B)</i> · fine-tuning open-source models · multi-agent orchestration · tool calling &amp; MCP · guardrails &amp; run traceability</p></div>
-          <div class="row reveal"><h3 data-i18n="st.k3">How I work</h3><p data-i18n="st.v3">Claude Code <i>(daily driver)</i> · Codex · Kimi Code · Hermes · OpenClaw · my own agents</p></div>
-          <div class="row reveal"><h3 data-i18n="st.k4">Data</h3><p data-i18n="st.v4">PostgreSQL · Supabase · pandas · NumPy · R + Quarto · regression models · process optimization</p></div>
-          <div class="row reveal"><h3 data-i18n="st.k5">Infra &amp; deploy</h3><p data-i18n="st.v5">Supabase Edge Functions · Vercel · Docker · Debian / Linux · systemd · Railway · Git &amp; GitHub</p></div>
-          <div class="row reveal"><h3 data-i18n="st.k6">Automation &amp; channels</h3><p data-i18n="st.v6">n8n · Telegram bots · scraping · voice with Twilio, Deepgram &amp; ElevenLabs</p></div>
-          <div class="row reveal"><h3 data-i18n="st.k7">Web</h3><p data-i18n="st.v7">Next.js · React · HTML, CSS &amp; JavaScript</p></div>
+  <!-- ─────────── OPEN SOURCE ─────────── -->
+  <section class="sec big" id="open-source" data-slide>
+    <div class="wrap me">
+      <h2 class="title-liquid" lang="en"><span class="name-txt">Open source</span><canvas class="name-gl" aria-hidden="true"></canvas></h2>
+      <div class="oss">
+        <p class="lead" data-i18n="oss.lead">I love the open-source community. I try to contribute to other people’s projects and to share <mark>pieces of my own</mark> that I think are useful and can be applied to many others.</p>
+        <article class="card repo dark">
+          <h3>agent-regression <a href="https://github.com/Brunoarnaiz/agent-regression" target="_blank" rel="noopener" aria-label="agent-regression, GitHub">GitHub ↗</a></h3>
+          <p data-i18n="oss.p1">Regression tests for AI agents. You change a prompt and find out what you broke before your users do.</p>
+          <svg id="v-reg" viewBox="0 0 560 230" aria-hidden="true"></svg>
+          <p class="note" id="v-reg-note" aria-hidden="true"></p>
+        </article>
+        <article class="card repo">
+          <h3>home-first <a href="https://github.com/Brunoarnaiz/home-first" target="_blank" rel="noopener" aria-label="home-first, GitHub">GitHub ↗</a></h3>
+          <p data-i18n="oss.p2">Runs your AI agents on a computer you have at home, with no time limit. If it goes down, the cloud takes over by itself.</p>
+          <svg id="v-home" viewBox="0 0 560 230" aria-hidden="true"></svg>
+          <p class="note" id="v-home-note" aria-hidden="true"></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── 03 HOW I BUILD ─────────── -->
+  <section class="sec big" id="how" data-slide>
+    <div class="wrap me">
+      <h2 class="title-liquid" lang="en"><span class="name-txt">How I build</span><canvas class="name-gl" aria-hidden="true"></canvas></h2>
+      <div class="how">
+        <p class="lead" data-i18n="how.p1">If you’ve made it this far, something caught your eye. Here’s the big picture: how an agentic operating system really works when it’s designed from day one to <mark>integrate AI natively.</mark></p>
+        <div class="how-text">
+          <p data-i18n="how.t1">I start with the data. I write the schema in SQL: the tables, how they relate and what each agent is allowed to touch.</p>
+          <p data-i18n="how.t2">Then I program the agents in Python and TypeScript: the loop, their tools and what they do when something fails.</p>
+          <p data-i18n="how.t3">I write tests and log every run. If an agent gets something wrong, I find the exact step, read the code and fix it.</p>
+        </div>
+        <div class="sum" id="v-sum">
+          <button type="button" data-i18n="f.t1">a well-structured database</button><i aria-hidden="true">+</i>
+          <button type="button" data-i18n="f.t2">agents that read &amp; write to it</button><i aria-hidden="true">+</i>
+          <button type="button" data-i18n="f.t3">rules &amp; traceability</button><i aria-hidden="true">=</i>
+          <strong id="v-sum-r" aria-live="polite">a real AI employee</strong>
+        </div>
+        <div class="tools">
+          <div><h3 data-i18n="st.k1">Languages</h3><ul data-i18n="st.v1"><li>Python <i>(local agents)</i></li><li>TypeScript / JavaScript <i>(Edge Functions &amp; web)</i></li><li>C++</li><li>SQL · R</li></ul></div>
+          <div><h3 data-i18n="st.k2">AI &amp; agents</h3><ul data-i18n="st.v2"><li>Closed models via Vercel AI Gateway</li><li>Open-source models with Ollama <i>(Llama 3 8B, Qwen 8B)</i></li><li>Fine-tuning open-source models</li><li>Multi-agent orchestration</li><li>Tool calling &amp; MCP</li><li>Guardrails &amp; run traceability</li></ul></div>
+          <div><h3 data-i18n="st.k4">Data</h3><ul data-i18n="st.v4"><li>PostgreSQL · Supabase</li><li>pandas · NumPy</li><li>R + Quarto</li><li>Regression models</li><li>Process optimization</li></ul></div>
+          <div><h3 data-i18n="st.k5">Infra &amp; deploy</h3><ul data-i18n="st.v5"><li>Supabase Edge Functions</li><li>Vercel</li><li>Docker</li><li>Debian / Linux</li></ul></div>
+          <div><h3 data-i18n="st.k7">Web</h3><ul data-i18n="st.v7"><li>Next.js</li><li>React</li><li>HTML, CSS &amp; JavaScript</li></ul></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ─────────── 05 ABOUT ─────────── -->
-  <section class="sec" id="about">
-    <div class="wrap sec-grid">
-      <header class="sec-head reveal">
-        <span class="idx">05 /</span>
-        <h2 data-i18n="about.title">About</h2>
-      </header>
-      <div class="sec-body about">
-        <p class="opener reveal" data-i18n="about.p1">I’m based in Madrid and study Data Science &amp; Engineering at Universidad Rey Juan Carlos. I’m ambitious and hungry for new professional challenges.</p>
-        <div class="cols reveal">
-          <p data-i18n="about.p2">I’m looking for people who want to build <em>and</em> sell — people ready to team up and go all in until the goals are met.</p>
-          <p data-i18n="about.p3">Beyond the technical side, I’d describe myself as honest, loyal to my friends, and serious — but fun when the moment calls for it.</p>
+  <!-- ─────────── CONTACT ─────────── -->
+  <section class="sec big" id="contact" data-slide>
+    <div class="wrap me">
+      <h2 class="title-liquid" lang="en"><span class="name-txt">Contact</span><canvas class="name-gl" aria-hidden="true"></canvas></h2>
+      <div class="talk">
+        <p class="lead" data-i18n="contact.lede">If my work caught your interest and you have a technical profile with something to bring, <mark>write to me.</mark> I read every message.</p>
+        <div class="story">
+          <p data-i18n="about.p1">I’m based in Madrid and study Data Science &amp; Engineering at Universidad Rey Juan Carlos. I’m ambitious and hungry for new professional challenges.</p>
+          <p data-i18n="about.p2">I’m looking for people who want to <mark>build and sell</mark>, ready to team up and go all in until the goals are met.</p>
+          <p data-i18n="about.p3">Beyond the technical side, I’d describe myself as honest, loyal to my friends and serious, but fun when the moment calls for it.</p>
+          <p data-i18n="contact.free">I also take on quick, focused freelance work: small businesses or one well-defined idea.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─────────── 06 CONTACT ─────────── -->
-  <section class="sec" id="contact">
-    <div class="wrap sec-grid">
-      <header class="sec-head reveal">
-        <span class="idx">06 /</span>
-        <h2 data-i18n="contact.title">Contact</h2>
-      </header>
-      <div class="sec-body">
-        <p class="contact-lede reveal" data-i18n="contact.lede">If my work caught your interest and you have a technical profile with something to bring, write to me. I read every message.</p>
-        <ul class="links">
-          <li class="reveal"><a href="mailto:bruno@neuvora.net"><span class="lk">Email</span><span class="lv">bruno@neuvora.net</span><span class="ar" aria-hidden="true">→</span></a></li>
-          <li class="reveal"><a href="https://x.com/bruno_arnaiz" target="_blank" rel="noopener"><span class="lk">X</span><span class="lv">@bruno_arnaiz</span><span class="ar" aria-hidden="true">↗</span></a></li>
-          <li class="reveal"><a href="https://www.linkedin.com/in/brunoarnaiz/" target="_blank" rel="noopener"><span class="lk">LinkedIn</span><span class="lv">Bruno Arnaiz</span><span class="ar" aria-hidden="true">↗</span></a></li>
-          <li class="reveal"><a href="https://github.com/Brunoarnaiz" target="_blank" rel="noopener"><span class="lk">GitHub</span><span class="lv">Brunoarnaiz</span><span class="ar" aria-hidden="true">↗</span></a></li>
-        </ul>
-        <p class="freelance reveal"><span class="sq" aria-hidden="true"></span><span data-i18n="contact.free">I also take on quick, focused freelance work: small businesses or one well-defined idea.</span></p>
+        <div class="card ways">
+          <svg id="v-msg" viewBox="0 0 560 72" aria-hidden="true"></svg>
+          <ul>
+            <li><a href="mailto:bruno@neuvora.net"><span>Email</span><b>bruno@neuvora.net</b><i aria-hidden="true">→</i></a></li>
+            <li><a href="https://x.com/bruno_arnaiz" target="_blank" rel="noopener"><span>X</span><b>@bruno_arnaiz</b><i aria-hidden="true">↗</i></a></li>
+            <li><a href="https://www.linkedin.com/in/brunoarnaiz/" target="_blank" rel="noopener"><span>LinkedIn</span><b>Bruno Arnaiz</b><i aria-hidden="true">↗</i></a></li>
+            <li><a href="https://github.com/Brunoarnaiz" target="_blank" rel="noopener"><span>GitHub</span><b>Brunoarnaiz</b><i aria-hidden="true">↗</i></a></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -376,6 +277,15 @@
   </div>
 </footer>
 
-<script src="main.js"></script>
+<script src="main.js?v=45"></script>
+<script src="name.js?v=33"></script>
+<script src="slides.js?v=20"></script>
+<script src="data.js?v=21"></script>
+<script src="me.js?v=24"></script>
+<script src="exp.js?v=29"></script>
+<script src="build.js?v=35"></script>
+<script src="oss.js?v=37"></script>
+<script src="how.js?v=40"></script>
+<script src="contact.js?v=45"></script>
 </body>
 </html>
