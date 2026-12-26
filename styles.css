@@ -262,7 +262,7 @@ main, .foot { position: relative; z-index: 1; }
 /* flat windows: the cards need the height more than the title does */
 @media (min-width: 901px) and (max-height: 760px) { #data { padding-top: calc(var(--bar-h) + 14px); } .bento { padding-block: 28px 24px; } }
 
-/* ── work experience: the chain and the timeline (exp.js) ── */
+/* ── work experience: the team and the timeline (exp.js) ── */
 .xp {
   flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) auto;
   gap: clamp(18px, 4.6vh, 52px) clamp(24px, 3.4vw, 64px); padding-block: clamp(24px, 6.2vh, 72px) clamp(20px, 5vh, 56px);
@@ -270,15 +270,17 @@ main, .foot { position: relative; z-index: 1; }
 }
 .xp .story { grid-column: auto; grid-template-columns: 1fr; gap: clamp(10px, 2.2vh, 24px); padding: 0; }
 .xp .story p { font-size: clamp(14.5px, min(1.35vw, 2.6vh), 24px); }
-.card.chain { background: var(--fg); overflow: hidden; }
-.chain svg { margin-top: 0; overflow: hidden; user-select: none; -webkit-user-select: none; }
-.chain .metal { fill: none; stroke: url(#steel); stroke-width: 12; stroke-linecap: round; }
-.chain .pin { fill: #D5D7DE; stroke: var(--fg); stroke-width: 3; }
-.chain .weak .metal { stroke: var(--lime); }
-.chain .link, .chain .who { cursor: pointer; }
-.card.chain .who { fill: #9FA1AA; font-size: 17px; font-weight: 500; transition: fill .3s, opacity .3s; } .card.chain .who.weak { fill: var(--lime); }
-.chain .broken .who:not(.weak) { opacity: .25; }
-.card.chain .note { min-height: 1.4em; margin-top: 2px; text-align: center; color: #fff; font-weight: 500; }
+.card.net { background: var(--fg); overflow: hidden; }
+.net svg { margin-top: 0; user-select: none; -webkit-user-select: none; }
+.net .wire { fill: none; stroke: #8FA32E; stroke-width: 2; transition: stroke .35s; } .net .wire.cut { stroke: #37383E; stroke-dasharray: 4 6; }
+.net .work { fill: var(--lime); transition: fill .35s; } .net .work.stuck { fill: #5A5B63; }
+.net .person { cursor: pointer; }
+.net .disc { fill: #26272C; stroke: var(--lime); stroke-width: 2; transition: fill .3s, stroke .3s; } .net .body { fill: #fff; transition: fill .3s; }
+.net .person:hover .disc { fill: #3A3B42; }
+.net .idle .disc { stroke: #4A4B52; } .net .idle .body { fill: #7D7F89; }
+.net .fail .disc { fill: #FF5A47; stroke: #FF5A47; }
+.card.net .note { min-height: 1.4em; margin-top: clamp(4px, 1vh, 10px); text-align: center; color: #fff; font-weight: 500; }
+.time a { color: var(--fg); font-weight: 600; text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 3px; white-space: nowrap; }
 .time { grid-column: 1 / -1; position: relative; padding-top: clamp(58px, 11vh, 104px); }
 .time svg { position: absolute; inset: 0 0 auto; width: 100%; height: clamp(46px, 9vh, 86px); overflow: visible; }
 .time ol { display: flex; gap: clamp(14px, 1.8vw, 32px); margin: 0; padding: 0; list-style: none; }
@@ -293,7 +295,7 @@ html:not(.js) .time li { opacity: 1; }
 .time .stop { fill: #fff; stroke: #C6C8CF; stroke-width: 3; transition: fill .3s, stroke .3s; } .time .stop.on { stroke: var(--fg); } .time .stop.mine.on { fill: var(--lime); }
 .time .d-job { fill: #5A5C66; } .time .d-own { fill: var(--lime); }
 @media (max-width: 900px) {
-  .xp { grid-template-columns: 1fr; grid-template-rows: none; } .xp .story p { font-size: 16.5px; } .chain svg { height: auto; aspect-ratio: 640 / 166; }
+  .xp { grid-template-columns: 1fr; grid-template-rows: none; } .xp .story p { font-size: 16.5px; } .card.net svg { flex: none; height: auto; aspect-ratio: 640 / 220; }
   .time { padding: 0 0 0 52px; } .time svg { inset: 0; height: 100%; } .time ol { flex-direction: column; gap: 26px; } .time li { flex: none; } .time h3 { font-size: 1.3rem; } .time p { font-size: 15.5px; } .time time { font-size: 14px; }
 }
 @media (min-width: 901px) and (max-height: 760px) { #experience { padding-top: calc(var(--bar-h) + 14px); } .xp { padding-block: 26px 18px; } }
@@ -471,6 +473,7 @@ html:not(.js) .time li { opacity: 1; }
 /* running text is justified; one-line texts and last lines stay as they are */
 .fact p, .story p, .time p, .p-what, .spec dd, .cols p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 8 4 4; text-wrap: wrap; }
 .spec dd a { text-align: left; }
+.time li:last-child p { text-align: left; }
 
 /* ── responsive ── */
 @media (max-width: 1080px) {

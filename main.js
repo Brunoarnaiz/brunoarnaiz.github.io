@@ -67,10 +67,10 @@
     "xp.p3": "Empiezo con una de las primeras versiones de OpenClaw, cuando acababa de dejar de llamarse Clawdbot.",
     "xp.d4": "Verano de 2026",
     "xp.k4": "Trabajar sin parar",
-    "xp.p4": "No paro en todo el verano y cierro mis primeros encargos con un par de clientes.",
+    "xp.p4": "No paro en todo el verano y cierro encargos con un par de clientes, que hoy usan mi sistema operativo agéntico.",
     "xp.d5": "Hoy",
-    "xp.k5": "Funcionando de verdad",
-    "xp.p5": "Esos clientes usan mis sistemas operativos agénticos en sus empresas.",
+    "xp.k5": "LITS, mi propio proyecto",
+    "xp.p5": 'Llevo seis meses diseñándolo. <a href="#lits">Lo enseño más abajo ↓</a>',
 
     "proj.title": "Proyectos propios",
     "proj.intro": "Lo que llevo yo. Dos proyectos, una arquitectura. Los dos son privados; te los enseño en directo encantado.",

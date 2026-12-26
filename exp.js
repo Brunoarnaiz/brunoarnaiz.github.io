@@ -1,4 +1,4 @@
-/* Work experience: a chain that gives way at its weakest link, and a timeline where one path branches off another. */
+/* Work experience: a team passing work along until one person stops, and a timeline where one path branches off another. */
 (function () {
   "use strict";
   var slide = document.getElementById("experience");
@@ -8,59 +8,54 @@
   function el(parent, tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
   function clamp(x) { return Math.min(1, Math.max(0, x)); }
 
-  /* ── the chain ── */
-  var chain = (function () {
-    var svg = document.getElementById("v-chain"), note = document.getElementById("v-chain-note");
-    var TEAM = [["Sales", "Ventas"], ["Purchasing", "Compras"], ["Office", "Oficina"], ["Warehouse", "Almacén"], ["Delivery", "Reparto"]];
-    var W = 640, Y = 92, P = 124, X0 = 72, R = 24, H = 43;             // pitch, first centre, half height and half width of a link
-    var defs = el(svg, "defs", {}), g = el(defs, "linearGradient", { id: "steel", gradientUnits: "userSpaceOnUse", x1: 0, y1: Y - R - 8, x2: 0, y2: Y + R + 8 });
-    [[0, "#fff"], [.3, "#A9ADB8"], [.5, "#F4F5F7"], [.72, "#8A8E99"], [1, "#E8E9ED"]].forEach(function (s) { el(g, "stop", { offset: s[0], "stop-color": s[1] }); });
-    var left = el(svg, "g", {}), right = el(svg, "g", {}), weak = 3, t = 0, said = "", shake;
-    var links = TEAM.map(function (name, i) {
-      function half(side, d) {
-        var h = el(side, "g", { class: "link" });
-        el(h, "path", { d: d, class: "metal" });
-        h.addEventListener("click", function () { if (weak !== i || t > 3) { weak = i; t = 0; build(); } });
-        return h;
-      }
-      var L = "M0 " + (Y - R) + "H" + (R - H) + "A" + R + " " + R + " 0 0 0 " + (R - H) + " " + (Y + R) + "H0";
-      var Rr = "M0 " + (Y - R) + "H" + (H - R) + "A" + R + " " + R + " 0 0 1 " + (H - R) + " " + (Y + R) + "H0";
-      var o = { a: half(left, L), b: half(right, Rr), x: X0 + i * P };
-      o.hit = el(o.a, "rect", { x: -H, y: Y - R - 44, width: 2 * H, height: 2 * R + 56, fill: "transparent" });
-      o.label = el(svg, "text", { y: Y - R - 26, class: "who" });
-      o.label.addEventListener("click", function () { weak = i; t = 0; build(); });
-      return o;
+  /* ── the network: everyone passes work on at the same beat; when one stops, the stop spreads ── */
+  var net = (function () {
+    var svg = document.getElementById("v-net"), note = document.getElementById("v-net-note");
+    var AT = [[38, 110], [150, 48], [150, 172], [268, 26], [268, 110], [268, 194], [386, 62], [386, 158], [494, 26], [500, 110], [494, 194], [602, 110]];
+    var TO = [[0, 1], [0, 2], [1, 3], [1, 4], [2, 4], [2, 5], [3, 6], [4, 6], [4, 7], [5, 7], [6, 8], [6, 9], [7, 9], [7, 10], [8, 11], [9, 11], [10, 11]];
+    var HOP = .24, bad = 6, hops = [], clock = 0, failed = -1, beat = 0, said = "";
+    var wires = TO.map(function (e) {
+      var a = AT[e[0]], b = AT[e[1]], m = (a[0] + b[0]) / 2, d = "M" + a + "C" + m + " " + a[1] + " " + m + " " + b[1] + " " + b;
+      return { e: e, base: el(svg, "path", { d: d, class: "wire" }) };
     });
-    /* links seen edge-on, joining the others */
-    var pins = []; for (var i = 0; i <= TEAM.length; i++) pins.push(el(left, "rect", { x: -32, y: Y - 6, width: 64, height: 12, rx: 6, class: "pin" }));
-    function build() {
-      links.forEach(function (l, i) {
-        (i <= weak ? left : right).appendChild(l.a); (i < weak ? left : right).appendChild(l.b);
-        [l.a, l.b, l.label].forEach(function (n) { n.classList.toggle("weak", i === weak); });
-      });
-      pins.forEach(function (p, i) { (i <= weak ? left : right).appendChild(p); });
-      svg.classList.remove("broken");
+    wires.forEach(function (w) { w.len = w.base.getTotalLength(); w.drops = [0, .5].map(function (o) { return { o: o, at: o, e: el(svg, "circle", { r: 5, class: "work" }) }; }); });
+    var people = AT.map(function (p, i) {
+      var g = el(svg, "g", { transform: "translate(" + p + ")", class: "person" }), inner = el(g, "g", {});
+      el(inner, "circle", { r: 20, class: "disc" }); el(inner, "circle", { cy: -5.5, r: 5.2, class: "body" });
+      el(inner, "path", { d: "M-10 11.5C-10 4 -5.5 1.8 0 1.8S10 4 10 11.5Z", class: "body" });
+      g.addEventListener("click", function () { if (failed >= 0 && bad === i) recover(); else fail(i); });
+      return { g: g, inner: inner };
+    });
+    function fail(i) {
+      bad = i; failed = clock; hops = AT.map(function () { return 99; }); hops[i] = 0;
+      for (var n = 0, changed = true; changed && n < 20; n++) { changed = false; TO.forEach(function (e) { [[0, 1], [1, 0]].forEach(function (k) { if (hops[e[k[0]]] + 1 < hops[e[k[1]]]) { hops[e[k[1]]] = hops[e[k[0]]] + 1; changed = true; } }); }); }
     }
-    build();
-    return function (dt) {
-      t += dt; if (t > 7.2) { weak = (weak + 1 + Math.floor(Math.random() * (TEAM.length - 1))) % TEAM.length; t = 0; build(); }
-      var pull = clamp((t - .4) / 2.4), broken = t > 2.9, f = broken ? t - 2.9 : 0, back = clamp((t - 6.3) / .8); back = back * back * (3 - 2 * back);
-      var stretch = broken ? 0 : pull * pull * 16; shake = broken ? 0 : pull * pull * 1.6 * Math.sin(t * 70);
-      links.forEach(function (l, i) {
-        var side = i < weak ? -1 : i > weak ? 1 : 0, x = l.x + side * stretch * .5 + shake * (i === weak ? 1 : .4);
-        var gap = i === weak ? stretch * .5 : 0;
-        l.a.setAttribute("transform", "translate(" + (x - gap) + " 0)"); l.b.setAttribute("transform", "translate(" + (x + gap) + " 0)");
-        l.label.setAttribute("x", l.x); l.label.textContent = TEAM[i][es()];
+    function recover() { failed = -1; clock = 0; beat = 0; }
+    function draw(dt) {
+      clock += dt;
+      if (failed < 0 && clock > 5.2) { var n; do n = 1 + Math.floor(Math.random() * 10); while (n === bad); fail(n); }
+      if (failed >= 0 && clock - failed > 4.6) recover();
+      var since = failed < 0 ? -1 : clock - failed;
+      beat += dt * .55;                                                                  // one shared beat: two pieces of work on every wire
+      var half = (beat * 2) % 1, land = Math.max(0, 1 - Math.min(half, 1 - half) / .16);    // everybody hands over at the same moment
+      people.forEach(function (p, i) {
+        var out = since >= 0 && i === bad, stop = since >= hops[i] * HOP && since >= 0;
+        p.g.classList.toggle("fail", out); p.g.classList.toggle("idle", stop && !out);
+        p.inner.setAttribute("transform", out ? "translate(0 " + 5 * clamp(since * 4) + ") rotate(" + 24 * clamp(since * 4) + ")" : "scale(" + (stop || still ? 1 : 1 + .1 * land) + ")");
       });
-      pins.forEach(function (p, i) { p.setAttribute("transform", "translate(" + (X0 - P / 2 + i * P + (i <= weak ? -1 : 1) * stretch * .5) + " 0)"); });
-      /* once it snaps, each side swings from its own end */
-      var swing = broken ? (1 - Math.exp(-3.2 * f) * Math.cos(f * 8)) * (1 - back) : 0, xw = links[weak].x;
-      var la = Math.atan(58 / Math.max(90, xw)) * 57.3 * swing, ra = Math.atan(58 / Math.max(90, W - xw)) * 57.3 * swing;
-      left.setAttribute("transform", "rotate(" + la + " 0 " + Y + ") translate(" + -16 * swing + " 0)"); right.setAttribute("transform", "rotate(" + -ra + " " + W + " " + Y + ") translate(" + 16 * swing + " 0)");
-      svg.classList.toggle("broken", broken && back < .5);
-      var name = TEAM[weak][es()], text = broken && back < .5 ? (es() ? "Falla " + name + " y se para todo" : name + " fails and everything stops") : (es() ? "Pulsa un eslabón para debilitarlo" : "Click a link to weaken it");
+      wires.forEach(function (w) {
+        var stop = since >= 0 && since >= Math.min(hops[w.e[0]], hops[w.e[1]]) * HOP;
+        w.base.classList.toggle("cut", stop);
+        w.drops.forEach(function (d) {
+          if (!stop) d.at = (beat + d.o) % 1;
+          else { var to = Math.min(.74, Math.max(.26, d.at)); d.at += (to - d.at) * Math.min(1, dt * 8); }   // left hanging halfway
+          var q = w.base.getPointAtLength(w.len * d.at); d.e.setAttribute("cx", q.x); d.e.setAttribute("cy", q.y); d.e.classList.toggle("stuck", stop);
+        });
+      });
+      var L = es(), text = since >= 0 ? (L ? "Una persona falla y el flujo se rompe" : "One person stops and the flow breaks") : (L ? "Todos coordinados, el trabajo fluye. Pulsa a alguien" : "Everyone in sync, the work flows. Click on someone");
       if (text !== said) note.textContent = said = text;
-    };
+    }
+    return draw;
   })();
 
   /* ── the timeline: the job runs straight on, my own path leaves it a year ago ── */
@@ -94,10 +89,10 @@
     };
   })();
 
-  if (still) { slide.classList.add("live"); chain(4.5); line(0); new MutationObserver(function () { chain(0); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] }); return; }
-  chain(0); line(0);
+  if (still) { slide.classList.add("live"); net(.4); line(0); new MutationObserver(function () { net(0); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] }); return; }
+  net(0); line(0);
   var on = false, last = 0;
-  function loop(now) { if (!on) return; var dt = Math.min(.05, (now - last) / 1000); last = now; chain(dt); line(dt); requestAnimationFrame(loop); }
+  function loop(now) { if (!on) return; var dt = Math.min(.05, (now - last) / 1000); last = now; net(dt); line(dt); requestAnimationFrame(loop); }
   new IntersectionObserver(function (e) {
     var v = e[e.length - 1].isIntersecting; if (v) slide.classList.add("live");
     if (v && !on) { on = true; last = performance.now(); requestAnimationFrame(loop); } else if (!v) on = false;
