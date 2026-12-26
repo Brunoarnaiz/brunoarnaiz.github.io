@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600&family=Archivo:wght@400;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=35">
+<link rel="stylesheet" href="styles.css?v=37">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -281,38 +281,23 @@
   </section>
 
   <!-- ─────────── 02 OPEN SOURCE ─────────── -->
-  <section class="sec" id="open-source" data-slide>
-    <div class="wrap sec-grid">
-      <header class="sec-head reveal">
-        <span class="idx">02 /</span>
-        <h2 data-i18n="oss.title">Open source</h2>
-        <p class="stamp" data-i18n="oss.intro">Small public repos: clone them, read the code, run them.</p>
-      </header>
-      <div class="sec-body projects">
-
-        <!-- agent-regression -->
-        <article class="project reveal">
-          <figure class="p-visual p-shot">
-            <a href="https://github.com/Brunoarnaiz/agent-regression" target="_blank" rel="noopener">
-              <img src="img/agent-regression.png" width="1033" height="241" loading="lazy"
-                   alt="Terminal output of agent-regression on Claude: with prompt v2 the order-lookup case regresses from 2/2 to 0/2 because the lookup_order tool is no longer called.">
-            </a>
-            <figcaption data-i18n="o1.cap">A real run on Claude: a prompt tweak meant to cut costs made the agent stop looking up orders. Only the tool check caught it.</figcaption>
-          </figure>
-          <div class="p-body">
-            <div class="p-intro">
-              <h3 class="p-name">agent-regression</h3>
-              <p class="p-tag" data-i18n="o1.tag">Regression tests for AI agents.</p>
-              <p class="p-what" data-i18n="o1.what">Change a prompt, a model or a tool and find out what you broke before your users do. Test cases live in a YAML file; every run is compared against a saved baseline, so you see what regressed and what got fixed — with an exit code your CI understands. It checks what the agent <em>does</em> (the tools it calls), not only what it says.</p>
-            </div>
-            <dl class="spec">
-              <div><dt data-i18n="k.stack">Stack</dt><dd>Python · YAML · pytest · GitHub Actions · Claude API</dd></div>
-              <div><dt data-i18n="k.status">Status</dt><dd><span class="state live" aria-hidden="true"></span><span data-i18n="o1.status">Public · MIT license · tests passing on <span class="nowrap">Python 3.10–3.13</span></span></dd></div>
-              <div><dt data-i18n="k.link">Link</dt><dd><a class="more" href="https://github.com/Brunoarnaiz/agent-regression" target="_blank" rel="noopener">github.com/Brunoarnaiz/agent-regression ↗</a></dd></div>
-            </dl>
-          </div>
+  <section class="sec big" id="open-source" data-slide>
+    <div class="wrap me">
+      <h2 class="title-liquid" lang="en"><span class="name-txt">Open source</span><canvas class="name-gl" aria-hidden="true"></canvas></h2>
+      <div class="oss">
+        <p class="lead" data-i18n="oss.lead">I love the open-source community. I try to contribute to other people’s projects and to share <mark>pieces of my own</mark> that I think are useful and can be applied to many others.</p>
+        <article class="card repo dark">
+          <h3>agent-regression <a href="https://github.com/Brunoarnaiz/agent-regression" target="_blank" rel="noopener" aria-label="agent-regression, GitHub">GitHub ↗</a></h3>
+          <p data-i18n="oss.p1">Regression tests for AI agents. You change a prompt and find out what you broke before your users do.</p>
+          <svg id="v-reg" viewBox="0 0 560 230" aria-hidden="true"></svg>
+          <p class="note" id="v-reg-note" aria-hidden="true"></p>
         </article>
-
+        <article class="card repo">
+          <h3>home-first <a href="https://github.com/Brunoarnaiz/home-first" target="_blank" rel="noopener" aria-label="home-first, GitHub">GitHub ↗</a></h3>
+          <p data-i18n="oss.p2">Runs your AI agents on a computer you have at home, with no time limit. If it goes down, the cloud takes over by itself.</p>
+          <svg id="v-home" viewBox="0 0 560 230" aria-hidden="true"></svg>
+          <p class="note" id="v-home-note" aria-hidden="true"></p>
+        </article>
       </div>
     </div>
   </section>
@@ -431,12 +416,13 @@
   </div>
 </footer>
 
-<script src="main.js?v=31"></script>
+<script src="main.js?v=36"></script>
 <script src="name.js?v=33"></script>
 <script src="slides.js?v=20"></script>
 <script src="data.js?v=21"></script>
 <script src="me.js?v=24"></script>
 <script src="exp.js?v=29"></script>
 <script src="build.js?v=35"></script>
+<script src="oss.js?v=37"></script>
 </body>
 </html>

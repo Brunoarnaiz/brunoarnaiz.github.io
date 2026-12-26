@@ -334,6 +334,37 @@ html:not(.js) .time li { opacity: 1; }
 @media (max-width: 640px) { .steps { grid-template-columns: 1fr; } .steps h3 { font-size: 1.3rem; } .card.dbase svg { aspect-ratio: 400 / 390; } .dbase .what { font-size: 11px; } .dbase .what, .dbase .sign { text-anchor: middle; } .dbase .say text { font-size: 12px; } }
 @media (min-width: 901px) and (max-height: 760px) { #lits { padding-top: calc(var(--bar-h) + 14px); } }
 
+/* ── open source: one card per repo (oss.js) ── */
+.oss {
+  flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(18px, 4.2vh, 48px) clamp(14px, 1.5vw, 28px); padding-block: clamp(22px, 5.4vh, 64px) clamp(20px, 5vh, 56px);
+  font-family: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+.lead { grid-column: 1 / -1; margin: 0; font-weight: 500; font-size: clamp(1.05rem, min(1.7vw, 3.3vh), 2.2rem); line-height: 1.35; letter-spacing: -0.015em; text-align: justify; hyphens: auto; -webkit-hyphens: auto; hyphenate-limit-chars: 8 4 4; }
+.lead mark { color: inherit; font-weight: 600; background: linear-gradient(var(--lime), var(--lime)) 0 90% / 0 36% no-repeat; transition: background-size .8s .7s var(--ease); } .live .lead mark { background-size: 100% 36%; }
+.repo h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.repo h3 a { flex: none; font-size: clamp(13.5px, min(1vw, 2vh), 18px); letter-spacing: 0; color: inherit; text-decoration: underline; text-decoration-color: var(--lime); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.repo h3 a:hover { text-decoration-thickness: 6px; }
+.repo svg { cursor: pointer; user-select: none; -webkit-user-select: none; margin-top: clamp(8px, 2vh, 22px); }
+.repo text { font-size: 14px; text-anchor: start; }
+.card.repo .note { min-height: 1.4em; margin-top: clamp(6px, 1.4vh, 14px); text-align: center; font-weight: 500; color: var(--fg); }
+.card.repo.dark { background: var(--fg); color: #fff; } .card.repo.dark > p { color: #B6B8C0; } .card.repo.dark .note { color: #fff; }
+.dark .test rect { fill: #26272C; stroke: transparent; stroke-width: 2; transition: stroke .3s; } .dark .test text { fill: #fff; transition: opacity .4s; }
+.dark .test.broke rect { stroke: #FF5A47; } .dark .test.broke text { font-weight: 600; } .dark .test.quiet { opacity: .5; } .dark .test { transition: opacity .4s; }
+.dark .head { text-anchor: middle; font-size: 13px; font-weight: 600; fill: #fff; transition: fill .3s; } .dark .head.off { fill: #6B6D76; } .dark .head.hot { fill: var(--lime); }
+.dark .saved { fill: none; stroke: var(--lime); stroke-width: 2; stroke-dasharray: 4 5; opacity: 0; transition: opacity .4s; } .dark .saved.on { opacity: .8; }
+.run circle { fill: #3A3B42; transition: fill .2s; } .run path { fill: none; stroke: #111; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.run.on circle { fill: var(--lime); } .run.on path { opacity: 1; } .run.bad.on circle { fill: #FF5A47; } .run.bad.on path { stroke: #fff; }
+.repo .way { fill: none; stroke: #CDCFD6; stroke-width: 2.5; stroke-dasharray: 3 7; stroke-linecap: round; transition: stroke .3s; } .repo .way.on { stroke: var(--fg); stroke-dasharray: none; }
+.place .disc { fill: #fff; stroke: var(--fg); stroke-width: 2.2; transition: fill .4s, stroke .4s; } .place .skin { fill: var(--fg); } .place .ln { fill: none; stroke: var(--fg); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: stroke .4s; } .place .ln.thin { stroke-width: 2; }
+.place .screen { fill: var(--fg); transition: fill .4s; } .place.on .disc { fill: var(--lime); } .place.off .disc { fill: #E3E4E8; stroke: #A9ABB4; } .place.off .ln { stroke: #A9ABB4; } .place.off .screen { fill: #C6C8CF; }
+.repo circle.ask { fill: var(--fg); } .repo circle.answer { fill: var(--lime); stroke: var(--fg); stroke-width: 2; } .repo circle.lost { fill: #FF5A47; }
+.cross { fill: none; stroke: #FF5A47; stroke-width: 4.5; stroke-linecap: round; opacity: 0; transition: opacity .2s; } .cross.on { opacity: 1; }
+.repo .mid { text-anchor: middle; font-weight: 600; } .repo .big { font-size: 14.5px; font-weight: 600; } .repo .sub { font-size: 13px; fill: #5A5C66; } .repo .sub.red { fill: #D33A28; }
+@media (max-width: 900px) { .oss { grid-template-columns: 1fr; grid-template-rows: none; } .lead { font-size: 1.2rem; } .card.repo svg { flex: none; height: auto; aspect-ratio: 560 / 230; } }
+@media (max-width: 640px) { .card #v-reg { aspect-ratio: 420 / 230; } .card #v-home { aspect-ratio: 400 / 230; } }
+@media (min-width: 901px) and (max-height: 760px) { #open-source { padding-top: calc(var(--bar-h) + 14px); } .oss { padding-block: 26px 18px; } }
+
 /* ── projects ── */
 .projects { display: grid; gap: 28px; }
 .project {
@@ -350,21 +381,10 @@ html:not(.js) .time li { opacity: 1; }
 .p-visual svg { width: 100%; max-width: 620px; height: auto; overflow: visible; }
 
 /* open source: a real terminal screenshot instead of a schematic */
-.p-shot { flex-direction: column; gap: 14px; }
-.p-shot a { display: block; width: 100%; max-width: 760px; }
-.p-shot img {
-  display: block; width: 100%; height: auto; border-radius: 10px;
-  box-shadow: 0 0 0 1px var(--fg), 5px 5px 0 var(--fg); transition: transform .3s var(--ease), box-shadow .3s var(--ease);
-}
-.p-shot a:hover img { transform: translate(-2px, -2px); box-shadow: 0 0 0 1px var(--fg), 7px 7px 0 var(--lime); }
-.p-shot figcaption { width: 100%; max-width: 760px; font: 400 12px/1.55 var(--f-mono); color: var(--muted); text-wrap: pretty; }
 .spec dd a { overflow-wrap: anywhere; }
 .nowrap { white-space: nowrap; }
 /* on phones keep the terminal readable: it scrolls sideways like a code block */
 @media (max-width: 640px) {
-  .p-shot a { overflow-x: auto; padding: 0 6px 8px 0; -webkit-overflow-scrolling: touch; }
-  .p-shot img { width: 640px; max-width: none; }
-  .p-shot a:hover img { transform: none; }
 }
 .p-body { padding: clamp(22px, 3vw, 40px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 0 clamp(24px, 4vw, 48px); align-items: start; }
 .p-body > .p-intro { grid-column: 1; }

@@ -107,12 +107,9 @@
     "p1.status": "Sistemas en producción y otros en desarrollo.",
     "p1.link": "Sistemas privados de clientes · demo en directo bajo petición →",
 
-    "oss.title": "Código abierto",
-    "oss.intro": "Repos pequeños y públicos: clónalos, lee el código y ejecútalos.",
-    "o1.cap": "Ejecución real con Claude: un cambio en el prompt para ahorrar costes hizo que el agente dejara de consultar los pedidos. Solo lo pilló el check de herramientas.",
-    "o1.tag": "Tests de regresión para agentes de IA.",
-    "o1.what": "Cambias un prompt, un modelo o una herramienta y descubres qué has roto antes que tus usuarios. Los casos de prueba van en un YAML; cada ejecución se compara con una referencia guardada, así ves qué ha empeorado y qué se ha arreglado, con un código de salida que entiende tu CI. Comprueba lo que el agente <em>hace</em> (las herramientas que llama), no solo lo que dice.",
-    "o1.status": "Público · licencia MIT · tests en verde en <span class=\"nowrap\">Python 3.10–3.13</span>",
+    "oss.lead": "Me encanta la comunidad open source. Trato de colaborar en proyectos de otros y de compartir <mark>piezas de los míos</mark> que creo que son útiles y aplicables a muchos más.",
+    "oss.p1": "Tests de regresión para agentes de IA. Cambias un prompt y descubres qué has roto antes que tus usuarios.",
+    "oss.p2": "Ejecuta tus agentes de IA en un ordenador que tengas en casa, sin límite de tiempo. Si se cae, la nube toma el relevo sola.",
 
     "how.title": "Cómo construyo",
     "how.p1": "Si has llegado hasta aquí, algo te ha llamado la atención. Esta es la idea de fondo: cómo funciona de verdad un sistema operativo agéntico diseñado desde el principio para integrar la IA de forma nativa.",
