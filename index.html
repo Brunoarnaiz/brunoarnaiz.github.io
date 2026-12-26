@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600&family=Archivo:wght@400;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=37">
+<link rel="stylesheet" href="styles.css?v=40">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -35,10 +35,9 @@
     <a class="mark" href="#top">bruno arnaiz</a>
     <nav class="nav" aria-label="Sections">
       <a href="#me" data-i18n="nav.me">What about me</a>
-      <a href="#lits" data-i18n="nav.ventures">Ventures</a>
+      <a href="#lits" data-i18n="nav.building">Building</a>
       <a href="#open-source" data-i18n="nav.oss">Open source</a>
       <a href="#how" data-i18n="nav.how">How I build</a>
-      <a href="#stack" data-i18n="nav.stack">Stack</a>
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
@@ -195,92 +194,7 @@
     </div>
   </section>
 
-  <!-- ─────────── 01 VENTURES ─────────── -->
-  <section class="sec" id="projects" data-slide>
-    <div class="wrap sec-grid">
-      <header class="sec-head reveal">
-        <span class="idx">01 /</span>
-        <h2 data-i18n="proj.title">Ventures</h2>
-        <p class="stamp" data-i18n="proj.intro">The same architecture, for businesses. It’s private, but I’m happy to show it live.</p>
-      </header>
-      <div class="sec-body projects">
-
-        <!-- Neuvora AOS -->
-        <article class="project reveal">
-          <figure class="p-visual">
-            <svg viewBox="0 0 520 300" role="img" aria-labelledby="s1t">
-              <title id="s1t" data-i18n="s1.title">Neuvora AOS: business departments feed one database; agents read and write to it; a control panel with human review on top.</title>
-              <g class="flows">
-                <path class="flow" d="M140 50 C170 50 166 150 192 150"/>
-                <path class="flow" d="M140 115 C166 115 170 150 192 150"/>
-                <path class="flow" d="M140 180 C166 180 170 150 192 150"/>
-                <path class="flow" d="M140 245 C170 245 166 150 192 150"/>
-                <path class="flow" d="M280 150 C304 150 304 85 322 85"/>
-                <path class="flow" d="M280 150 L322 150"/>
-                <path class="flow" d="M280 150 C304 150 304 215 322 215"/>
-                <path class="flow" d="M358 85 C382 85 380 150 400 150"/>
-                <path class="flow" d="M358 150 L400 150"/>
-                <path class="flow" d="M358 215 C382 215 380 150 400 150"/>
-                <path class="flow soft" d="M452 195 L452 229"/>
-              </g>
-              <g class="boxes">
-                <rect x="16" y="30" width="124" height="40" rx="6"/><text x="78" y="55" data-i18n="s1.d1">acquisition</text>
-                <rect x="16" y="95" width="124" height="40" rx="6"/><text x="78" y="120" data-i18n="s1.d2">sales</text>
-                <rect x="16" y="160" width="124" height="40" rx="6"/><text x="78" y="185" data-i18n="s1.d3">operations</text>
-                <rect x="16" y="225" width="124" height="40" rx="6"/><text x="78" y="250" data-i18n="s1.d4">support</text>
-              </g>
-              <g class="db">
-                <path d="M192 110 v80 a44 12 0 0 0 88 0 v-80"/>
-                <ellipse cx="236" cy="110" rx="44" ry="12"/>
-                <path class="thin" d="M192 137 a44 12 0 0 0 88 0"/>
-                <path class="thin" d="M192 163 a44 12 0 0 0 88 0"/>
-                <text x="236" y="226" class="cap" data-i18n="s1.db">database</text>
-              </g>
-              <g class="agents">
-                <circle cx="340" cy="85" r="18"/><text x="340" y="89">a1</text>
-                <circle cx="340" cy="150" r="18"/><text x="340" y="154">a2</text>
-                <circle cx="340" cy="215" r="18"/><text x="340" y="219">a3</text>
-                <text x="340" y="256" class="cap" data-i18n="s1.agents">agents</text>
-              </g>
-              <g class="panel">
-                <rect x="400" y="105" width="104" height="90" rx="8"/>
-                <rect class="bar-a" x="414" y="121" width="58" height="6" rx="3"/>
-                <rect class="bar-b" x="414" y="135" width="76" height="6" rx="3"/>
-                <rect class="col" x="414" y="166" width="10" height="17" rx="2"/>
-                <rect class="col" x="430" y="158" width="10" height="25" rx="2"/>
-                <rect class="col hi" x="446" y="150" width="10" height="33" rx="2"/>
-                <rect class="col" x="462" y="161" width="10" height="22" rx="2"/>
-                <rect class="col" x="478" y="155" width="10" height="28" rx="2"/>
-                <text x="452" y="94" class="cap" data-i18n="s1.panel">control panel</text>
-              </g>
-              <g class="human">
-                <circle cx="452" cy="244" r="14"/><path d="M445 244 l5 5 l9 -10"/>
-                <text x="452" y="280" class="cap" data-i18n="s1.human">human review</text>
-              </g>
-              <text x="16" y="292" class="caption" data-i18n="s.caption">illustrative schematic</text>
-            </svg>
-          </figure>
-          <div class="p-body">
-            <div class="p-intro">
-              <h3 class="p-name">Neuvora <span>AOS</span></h3>
-              <p class="p-tag" data-i18n="p1.tag">Agentic operating systems for real businesses.</p>
-              <p class="p-what" data-i18n="p1.what">I find businesses and analyze them as a full loop, end to end — from acquiring a customer to selling the product. I automate as much as possible, down to a few human supervision steps, and deliver the result as an application.</p>
-            </div>
-            <dl class="spec">
-              <div><dt data-i18n="k.part">My part</dt><dd data-i18n="p1.part">I start by mapping the business into departments and design the database around where each agent will read and write. Then I build the agents one by one, with special care for the traceability of every run and each agent’s guardrails.</dd></div>
-              <div><dt data-i18n="k.stack">Stack</dt><dd data-i18n="p1.stack">Supabase (Postgres + Edge Functions) · Vercel (deploy + AI Gateway) · Docker on Debian · Python · TypeScript</dd></div>
-              <div><dt data-i18n="k.result">Result</dt><dd data-i18n="p1.result">In production: a private civil-service exam syllabus platform, custom-built for a client.</dd></div>
-              <div><dt data-i18n="k.status">Status</dt><dd><span class="state live" aria-hidden="true"></span><span data-i18n="p1.status">Systems in production, more in development.</span></dd></div>
-              <div><dt data-i18n="k.link">Link</dt><dd><a class="more" href="#contact" data-i18n="p1.link">Private client systems · live demo on request →</a></dd></div>
-            </dl>
-          </div>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ─────────── 02 OPEN SOURCE ─────────── -->
+  <!-- ─────────── OPEN SOURCE ─────────── -->
   <section class="sec big" id="open-source" data-slide>
     <div class="wrap me">
       <h2 class="title-liquid" lang="en"><span class="name-txt">Open source</span><canvas class="name-gl" aria-hidden="true"></canvas></h2>
@@ -303,78 +217,37 @@
   </section>
 
   <!-- ─────────── 03 HOW I BUILD ─────────── -->
-  <section class="sec" id="how" data-slide>
-    <div class="wrap sec-grid">
-      <header class="sec-head reveal">
-        <span class="idx">03 /</span>
-        <h2 data-i18n="how.title">How I build</h2>
-      </header>
-      <div class="sec-body">
-        <div class="manifesto reveal">
-          <p class="opener" data-i18n="how.p1">If you’ve made it this far, something caught your eye. Here’s the big picture: how an agentic operating system really works when it’s designed from day one to integrate AI natively.</p>
-          <div class="cols">
-          <p data-i18n="how.p2">First, you lay out on paper all the information you’ll handle — down to the least significant field. Separately, you list every process that people or programs do today and that AI can genuinely take over. With that, you can build the database tables and the agents that read from and write to them. That way, no matter how much the database grows or how much time passes, the agents leave a trace of their work, and the AI can understand where the business is heading — its strengths and its weak spots.</p>
-          <p data-i18n="how.p3">That’s why Neuvora and LITS are technically the same thing: same stack, same structure, different customer. Neuvora is for business owners; LITS is for students.</p>
-          </div>
+  <section class="sec big" id="how" data-slide>
+    <div class="wrap me">
+      <h2 class="title-liquid" lang="en"><span class="name-txt">How I build</span><canvas class="name-gl" aria-hidden="true"></canvas></h2>
+      <div class="how">
+        <p class="lead" data-i18n="how.p1">If you’ve made it this far, something caught your eye. Here’s the big picture: how an agentic operating system really works when it’s designed from day one to <mark>integrate AI natively.</mark></p>
+        <div class="how-text">
+          <p data-i18n="how.t1">I start with the data. I write the schema in SQL: the tables, how they relate and what each agent is allowed to touch.</p>
+          <p data-i18n="how.t2">Then I program the agents in Python and TypeScript: the loop, their tools and what they do when something fails.</p>
+          <p data-i18n="how.t3">I write tests and log every run. If an agent gets something wrong, I find the exact step, read the code and fix it.</p>
         </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" data-slide>
-    <div class="wrap sec-grid">
-      <header class="sec-head reveal">
-        <span class="idx">03 /</span>
-        <h2 data-i18n="how.title">How I build</h2>
-      </header>
-      <div class="sec-body">
-        <p class="pieces reveal" data-i18n="how.pieces">agents ⇄ database ⇄ control panel</p>
-
-        <div class="formula reveal" role="group" aria-label="The formula">
-          <span class="grp"><span class="term" data-i18n="f.t1">a well-structured database</span></span>
-          <span class="grp"><span class="op" aria-hidden="true">+</span><span class="term" data-i18n="f.t2">agents that read &amp; write to it</span></span>
-          <span class="grp"><span class="op" aria-hidden="true">+</span><span class="term" data-i18n="f.t3">rules &amp; traceability</span></span>
-          <span class="grp"><span class="op" aria-hidden="true">=</span><span class="term result" data-i18n="f.t4">a real AI employee</span></span>
+        <div class="sum" id="v-sum">
+          <button type="button" data-i18n="f.t1">a well-structured database</button><i aria-hidden="true">+</i>
+          <button type="button" data-i18n="f.t2">agents that read &amp; write to it</button><i aria-hidden="true">+</i>
+          <button type="button" data-i18n="f.t3">rules &amp; traceability</button><i aria-hidden="true">=</i>
+          <strong id="v-sum-r" aria-live="polite">a real AI employee</strong>
         </div>
-
-        <h3 class="k reveal" data-i18n="how.rulesk">Three rules I build by</h3>
-        <ol class="rules">
-          <li class="reveal"><span class="n">01</span><p data-i18n="r1">Plan first, code second.</p></li>
-          <li class="reveal"><span class="n">02</span><p data-i18n="r2">No agent ships to production until the traceability of its runs is verified.</p></li>
-          <li class="reveal"><span class="n">03</span><p data-i18n="r3">Commit, commit, commit — never put off till tomorrow what you can commit today.</p></li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─────────── 04 STACK ─────────── -->
-  <section class="sec" id="stack" data-slide>
-    <div class="wrap sec-grid">
-      <header class="sec-head reveal">
-        <span class="idx">04 /</span>
-        <h2 data-i18n="stack.title">Stack</h2>
-        <p class="stamp" data-i18n="stack.intro">What I actually use, not everything I’ve touched.</p>
-      </header>
-      <div class="sec-body">
-        <div class="stack">
-          <div class="row reveal"><h3 data-i18n="st.k1">Languages</h3><p data-i18n="st.v1">Python <i>(local agents)</i> · TypeScript / JavaScript <i>(Edge Functions &amp; web)</i> · SQL · R</p></div>
-          <div class="row reveal"><h3 data-i18n="st.k2">AI &amp; agents</h3><p data-i18n="st.v2">Closed models via Vercel AI Gateway · open-source models with Ollama <i>(Llama 3 8B, Qwen 8B)</i> · fine-tuning open-source models · multi-agent orchestration · tool calling &amp; MCP · guardrails &amp; run traceability</p></div>
-          <div class="row reveal"><h3 data-i18n="st.k3">How I work</h3><p data-i18n="st.v3">Claude Code <i>(daily driver)</i> · Codex · Kimi Code · Hermes · OpenClaw · my own agents</p></div>
-          <div class="row reveal"><h3 data-i18n="st.k4">Data</h3><p data-i18n="st.v4">PostgreSQL · Supabase · pandas · NumPy · R + Quarto · regression models · process optimization</p></div>
-          <div class="row reveal"><h3 data-i18n="st.k5">Infra &amp; deploy</h3><p data-i18n="st.v5">Supabase Edge Functions · Vercel · Docker · Debian / Linux · systemd · Railway · Git &amp; GitHub</p></div>
-          <div class="row reveal"><h3 data-i18n="st.k6">Automation &amp; channels</h3><p data-i18n="st.v6">n8n · Telegram bots · scraping · voice with Twilio, Deepgram &amp; ElevenLabs</p></div>
-          <div class="row reveal"><h3 data-i18n="st.k7">Web</h3><p data-i18n="st.v7">Next.js · React · HTML, CSS &amp; JavaScript</p></div>
+        <div class="tools">
+          <div><h3 data-i18n="st.k1">Languages</h3><ul data-i18n="st.v1"><li>Python <i>(local agents)</i></li><li>TypeScript / JavaScript <i>(Edge Functions &amp; web)</i></li><li>C++</li><li>SQL · R</li></ul></div>
+          <div><h3 data-i18n="st.k2">AI &amp; agents</h3><ul data-i18n="st.v2"><li>Closed models via Vercel AI Gateway</li><li>Open-source models with Ollama <i>(Llama 3 8B, Qwen 8B)</i></li><li>Fine-tuning open-source models</li><li>Multi-agent orchestration</li><li>Tool calling &amp; MCP</li><li>Guardrails &amp; run traceability</li></ul></div>
+          <div><h3 data-i18n="st.k4">Data</h3><ul data-i18n="st.v4"><li>PostgreSQL · Supabase</li><li>pandas · NumPy</li><li>R + Quarto</li><li>Regression models</li><li>Process optimization</li></ul></div>
+          <div><h3 data-i18n="st.k5">Infra &amp; deploy</h3><ul data-i18n="st.v5"><li>Supabase Edge Functions</li><li>Vercel</li><li>Docker</li><li>Debian / Linux</li></ul></div>
+          <div><h3 data-i18n="st.k7">Web</h3><ul data-i18n="st.v7"><li>Next.js</li><li>React</li><li>HTML, CSS &amp; JavaScript</li></ul></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ─────────── 05 ABOUT ─────────── -->
+  <!-- ─────────── ABOUT ─────────── -->
   <section class="sec" id="about" data-slide>
     <div class="wrap sec-grid">
       <header class="sec-head reveal">
-        <span class="idx">05 /</span>
         <h2 data-i18n="about.title">About</h2>
       </header>
       <div class="sec-body about">
@@ -387,11 +260,10 @@
     </div>
   </section>
 
-  <!-- ─────────── 06 CONTACT ─────────── -->
+  <!-- ─────────── CONTACT ─────────── -->
   <section class="sec" id="contact" data-slide>
     <div class="wrap sec-grid">
       <header class="sec-head reveal">
-        <span class="idx">06 /</span>
         <h2 data-i18n="contact.title">Contact</h2>
       </header>
       <div class="sec-body">
@@ -416,7 +288,7 @@
   </div>
 </footer>
 
-<script src="main.js?v=36"></script>
+<script src="main.js?v=40"></script>
 <script src="name.js?v=33"></script>
 <script src="slides.js?v=20"></script>
 <script src="data.js?v=21"></script>
@@ -424,5 +296,6 @@
 <script src="exp.js?v=29"></script>
 <script src="build.js?v=35"></script>
 <script src="oss.js?v=37"></script>
+<script src="how.js?v=40"></script>
 </body>
 </html>
