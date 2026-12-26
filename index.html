@@ -21,8 +21,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230E0E10'/%3E%3Ccircle cx='23' cy='9' r='4' fill='%23C6EB2F'/%3E%3Ctext x='6' y='24' font-family='Georgia,serif' font-size='17' fill='%23fff'%3Eb%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@600&family=Archivo:wght@400;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=40">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Inter+Tight:wght@600&family=Archivo:wght@400;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=43">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -38,7 +38,6 @@
       <a href="#lits" data-i18n="nav.building">Building</a>
       <a href="#open-source" data-i18n="nav.oss">Open source</a>
       <a href="#how" data-i18n="nav.how">How I build</a>
-      <a href="#about" data-i18n="nav.about">About</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
     <div class="lang" role="group" aria-label="Language / Idioma">
@@ -244,37 +243,27 @@
     </div>
   </section>
 
-  <!-- ─────────── ABOUT ─────────── -->
-  <section class="sec" id="about" data-slide>
-    <div class="wrap sec-grid">
-      <header class="sec-head reveal">
-        <h2 data-i18n="about.title">About</h2>
-      </header>
-      <div class="sec-body about">
-        <p class="opener reveal" data-i18n="about.p1">I’m based in Madrid and study Data Science &amp; Engineering at Universidad Rey Juan Carlos. I’m ambitious and hungry for new professional challenges.</p>
-        <div class="cols reveal">
-          <p data-i18n="about.p2">I’m looking for people who want to build <em>and</em> sell — people ready to team up and go all in until the goals are met.</p>
-          <p data-i18n="about.p3">Beyond the technical side, I’d describe myself as honest, loyal to my friends, and serious — but fun when the moment calls for it.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- ─────────── CONTACT ─────────── -->
-  <section class="sec" id="contact" data-slide>
-    <div class="wrap sec-grid">
-      <header class="sec-head reveal">
-        <h2 data-i18n="contact.title">Contact</h2>
-      </header>
-      <div class="sec-body">
-        <p class="contact-lede reveal" data-i18n="contact.lede">If my work caught your interest and you have a technical profile with something to bring, write to me. I read every message.</p>
-        <ul class="links">
-          <li class="reveal"><a href="mailto:bruno@neuvora.net"><span class="lk">Email</span><span class="lv">bruno@neuvora.net</span><span class="ar" aria-hidden="true">→</span></a></li>
-          <li class="reveal"><a href="https://x.com/bruno_arnaiz" target="_blank" rel="noopener"><span class="lk">X</span><span class="lv">@bruno_arnaiz</span><span class="ar" aria-hidden="true">↗</span></a></li>
-          <li class="reveal"><a href="https://www.linkedin.com/in/brunoarnaiz/" target="_blank" rel="noopener"><span class="lk">LinkedIn</span><span class="lv">Bruno Arnaiz</span><span class="ar" aria-hidden="true">↗</span></a></li>
-          <li class="reveal"><a href="https://github.com/Brunoarnaiz" target="_blank" rel="noopener"><span class="lk">GitHub</span><span class="lv">Brunoarnaiz</span><span class="ar" aria-hidden="true">↗</span></a></li>
-        </ul>
-        <p class="freelance reveal"><span class="sq" aria-hidden="true"></span><span data-i18n="contact.free">I also take on quick, focused freelance work: small businesses or one well-defined idea.</span></p>
+  <section class="sec big" id="contact" data-slide>
+    <div class="wrap me">
+      <h2 class="title-liquid" lang="en"><span class="name-txt">Contact</span><canvas class="name-gl" aria-hidden="true"></canvas></h2>
+      <div class="talk">
+        <p class="lead" data-i18n="contact.lede">If my work caught your interest and you have a technical profile with something to bring, <mark>write to me.</mark> I read every message.</p>
+        <div class="story">
+          <p data-i18n="about.p1">I’m based in Madrid and study Data Science &amp; Engineering at Universidad Rey Juan Carlos. I’m ambitious and hungry for new professional challenges.</p>
+          <p data-i18n="about.p2">I’m looking for people who want to <mark>build and sell</mark>, ready to team up and go all in until the goals are met.</p>
+          <p data-i18n="about.p3">Beyond the technical side, I’d describe myself as honest, loyal to my friends and serious, but fun when the moment calls for it.</p>
+          <p data-i18n="contact.free">I also take on quick, focused freelance work: small businesses or one well-defined idea.</p>
+        </div>
+        <div class="card ways">
+          <svg id="v-msg" viewBox="0 0 560 96" aria-hidden="true"></svg>
+          <ul>
+            <li><a href="mailto:bruno@neuvora.net"><span>Email</span><b>bruno@neuvora.net</b><i aria-hidden="true">→</i></a></li>
+            <li><a href="https://x.com/bruno_arnaiz" target="_blank" rel="noopener"><span>X</span><b>@bruno_arnaiz</b><i aria-hidden="true">↗</i></a></li>
+            <li><a href="https://www.linkedin.com/in/brunoarnaiz/" target="_blank" rel="noopener"><span>LinkedIn</span><b>Bruno Arnaiz</b><i aria-hidden="true">↗</i></a></li>
+            <li><a href="https://github.com/Brunoarnaiz" target="_blank" rel="noopener"><span>GitHub</span><b>Brunoarnaiz</b><i aria-hidden="true">↗</i></a></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
@@ -288,7 +277,7 @@
   </div>
 </footer>
 
-<script src="main.js?v=40"></script>
+<script src="main.js?v=43"></script>
 <script src="name.js?v=33"></script>
 <script src="slides.js?v=20"></script>
 <script src="data.js?v=21"></script>
@@ -297,5 +286,6 @@
 <script src="build.js?v=35"></script>
 <script src="oss.js?v=37"></script>
 <script src="how.js?v=40"></script>
+<script src="contact.js?v=43"></script>
 </body>
 </html>

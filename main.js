@@ -14,7 +14,6 @@
     "nav.building": "Construyendo",
     "nav.oss": "Código abierto",
     "nav.how": "Cómo construyo",
-    "nav.about": "Sobre mí",
     "nav.contact": "Contacto",
 
     "hero.lede": "Desarrollador full-stack y de ingeniería de datos: construyo sistemas operativos de IA escalables y trazables.",
@@ -105,13 +104,11 @@
     "f.t3": "reglas y trazabilidad",
 
 
-    "about.title": "Sobre mí",
     "about.p1": "Soy de Madrid y estudio Ciencia e Ingeniería de Datos en la Universidad Rey Juan Carlos. Soy ambicioso y tengo hambre de nuevas experiencias profesionales.",
-    "about.p2": "Busco gente con ganas de construir <em>y</em> de vender: gente dispuesta a formar equipo y a ir en serio hasta cumplir los objetivos.",
+    "about.p2": "Busco gente con ganas de <mark>construir y de vender</mark>: gente dispuesta a formar equipo y a ir en serio hasta cumplir los objetivos.",
     "about.p3": "Más allá de lo técnico, me considero honesto, leal con mis amigos y serio, aunque divertido cuando toca.",
 
-    "contact.title": "Contacto",
-    "contact.lede": "Si te ha interesado lo que hago y tienes un perfil técnico con algo que aportar, escríbeme. Leo todos los mensajes.",
+    "contact.lede": "Si te ha interesado lo que hago y tienes un perfil técnico con algo que aportar, <mark>escríbeme.</mark> Leo todos los mensajes.",
     "contact.free": "También acepto proyectos freelance rápidos y concretos: pymes pequeñas o una idea bien definida.",
     "foot.built": "Hecho a mano con HTML, CSS y JavaScript."
   };
