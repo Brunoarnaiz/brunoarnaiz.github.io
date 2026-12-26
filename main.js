@@ -81,9 +81,10 @@
     "bd.k3": "Dejar rastro",
     "bd.t3": "Cada fila dice quién la escribió y cuándo. Por mucho que crezca, puedo seguir lo que ha pasado.",
 
-    "oss.lead": "Me encanta la comunidad open source. Trato de colaborar en proyectos de otros y de compartir <mark>piezas de los míos</mark> que creo que son útiles y aplicables a muchos más.",
+    "oss.lead": "Me encanta la comunidad open source. Trato de colaborar en proyectos de otros y de compartir <mark>piezas de los míos</mark> que creo que son útiles y aplicables a muchos más. Vellum nació en <mark>mi primera hackathon</mark>, una de mis experiencias más enriquecedoras.",
     "oss.p1": "Tests de regresión para agentes de IA. Cambias un prompt y descubres qué has roto antes que tus usuarios.",
-    "oss.p2": "Ejecuta tus agentes de IA en un ordenador que tengas en casa, sin límite de tiempo. Si se cae, la nube toma el relevo sola.",
+    "oss.p2": "Ejecuta tus agentes de IA en un ordenador de casa, sin límite de tiempo. Si se cae, sigue la nube.",
+    "oss.p3": "Convierte planos en PDF en modelos 3D. Empezó en IndesIAhack, en Madrid, y luego seguí con él.",
 
     "how.p1": "Si has llegado hasta aquí, algo te ha llamado la atención. Esta es la idea de fondo: cómo funciona de verdad un sistema operativo agéntico diseñado desde el principio para <mark>integrar la IA de forma nativa.</mark>",
     "how.t1": "Empiezo por los datos. Escribo el esquema en SQL: las tablas, cómo se relacionan y qué puede tocar cada agente.",

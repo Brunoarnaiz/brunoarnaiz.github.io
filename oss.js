@@ -1,9 +1,9 @@
-/* Open source: one drawing per repo. agent-regression replays its real run on Claude; home-first loses the home server and carries on in the cloud. */
+/* Open source: one drawing per repo. agent-regression replays its real run on Claude; home-first loses the home server and carries on in the cloud; Vellum builds a 3D vessel from the numbers on its drawing. */
 (function () {
   "use strict";
   var slide = document.getElementById("open-source");
   if (!slide) return;
-  var NS = "http://www.w3.org/2000/svg", still = matchMedia("(prefers-reduced-motion: reduce)").matches, S = matchMedia("(max-width: 640px)").matches;   // S: tighter drawings on phones
+  var NS = "http://www.w3.org/2000/svg", still = matchMedia("(prefers-reduced-motion: reduce)").matches, S = matchMedia("(max-width: 640px), (min-width: 901px)").matches;   // S: tighter drawings on phones and in the three-column layout
   function L() { return document.documentElement.lang === "es" ? 1 : 0; }
   function el(p, tag, a) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; }
   function put(e, s) { if (e.textContent !== s) e.textContent = s; }
@@ -43,8 +43,8 @@
   var home = (function () {
     var svg = document.getElementById("v-home"), note = document.getElementById("v-home-note"), t = 0;
     var OFF = 5.2, END = 14, ME = [S ? 38 : 66, 115], HOME = [S ? 214 : 400, 55], CLOUD = [HOME[0], 175], TX = HOME[0] + (S ? 46 : 50);
-    svg.setAttribute("viewBox", S ? "0 0 400 230" : "0 0 560 230");
-    var SAY = [["It always tries home first. Click to switch the computer off", "Siempre prueba primero en casa. Pulsa para apagar el ordenador"], ["Home doesn’t answer: off to the cloud", "En casa no contestan: se va a la nube"], ["Still working, and nobody notices. Click to switch it back on", "Sigue funcionando y nadie lo nota. Pulsa para volver a encenderlo"]];
+    svg.setAttribute("viewBox", S ? "0 14 400 202" : "0 0 560 230");
+    var SAY = [["It tries home first. Click to switch it off", "Primero prueba en casa. Pulsa para apagarlo"], ["Home doesn’t answer: off to the cloud", "En casa no contestan: se va a la nube"], ["Nobody notices. Click to switch it back on", "Nadie lo nota. Pulsa para volver a encenderlo"]];
     var LAB = [["You", "Tú"], ["Computer at home", "Ordenador en casa"], ["No time limit", "Sin límite de tiempo"], ["Switched off", "Apagado"], ["Cloud", "Nube"], ["Just in case", "Por si acaso"], ["Doing the work", "Haciendo el trabajo"]];
     function way(b) { var m = (ME[0] + b[0]) / 2; return el(svg, "path", { d: "M" + ME + "C" + m + " " + ME[1] + " " + m + " " + b[1] + " " + b, class: "way" }); }
     var ways = [way(HOME), way(CLOUD)], len = ways.map(function (w) { return w.getTotalLength(); });
@@ -76,10 +76,44 @@
     return { draw: draw, set: function (x) { t = x; draw(0); } };
   })();
 
-  if (still) { slide.classList.add("live"); tests.set(10); home.set(11); new MutationObserver(function () { tests.draw(0); home.draw(0); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] }); return; }
-  tests.draw(0); home.draw(0);
+  /* ── Vellum: each number on the drawing builds its part of the model; click a part and it shows the number it came from ── */
+  var vellum = (function () {
+    var svg = document.getElementById("v-vel"), note = document.getElementById("v-vel-note"), t = 0, pick = -1, left = 0;
+    var STEP = 1.9, GO = .8, END = 14;
+    var SAY = [["The height comes from this number", "El alto sale de este número"], ["The width comes from this one", "El ancho sale de este otro"], ["The top nozzle, from this label", "La boquilla de arriba, de esta etiqueta"], ["And the side one, from here", "Y la del lado, de aquí"], ["Click a part to see where it comes from", "Pulsa una pieza y mira de dónde sale"]];
+    var defs = el(svg, "defs", {}), gr = el(defs, "linearGradient", { id: "vel-g" });
+    [["0", "#8E929D"], [".28", "#FFFFFF"], [".6", "#D5D8DF"], ["1", "#777B86"]].forEach(function (s) { el(gr, "stop", { offset: s[0], "stop-color": s[1] }); });
+    // the drawing
+    el(svg, "rect", { x: 4, y: 4, width: 192, height: 222, rx: 6, class: "sheet" });
+    el(svg, "path", { d: "M78 78V162M130 78V162M78 78C78 46 130 46 130 78ZM78 162C78 194 130 194 130 162ZM98 55V42M110 55V42M93 42H115M130 106H141M130 118H141M141 101V123", class: "draft" });
+    el(svg, "path", { d: "M104 36V192M34 78H74M34 162H74M40 78V108M40 132V162M78 168V206M130 168V206M78 202H130M116 40L128 34M143 108L152 98M148 200H190M148 209H190M148 200V220H190V200", class: "draft thin" });
+    // [text, x, y, box width, where it lands on the model]
+    var FROM = [["6000", 40, 120, 38, [262, 123]], ["Ø 2400", 104, 213, 54, [272, 188]], ["N1 · 8″", 156, 32, 52, [288, 32]], ["N2 · 6″", 167, 91, 50, [352, 107]]];
+    var nums = FROM.map(function (f) { var g = el(svg, "g", { class: "num" }); el(g, "rect", { x: f[1] - f[3] / 2, y: f[2] - 10, width: f[3], height: 20, rx: 5 }); el(g, "text", { x: f[1], y: f[2] + 4.5 }).textContent = f[0]; return g; });
+    // the model, back to front
+    el(svg, "ellipse", { cx: 300, cy: 218, rx: 52, ry: 6, class: "floor" });
+    function part(d) { return el(svg, "path", { d: d, class: "part", fill: "url(#vel-g)" }); }
+    var n1 = part("M292 35H308V60H292ZM285 27H315V36H285Z"), n2 = part("M334 108H354V124H334ZM353 100H362V132H353Z");
+    var heads = part("M268 172H275V216H268ZM325 172H332V216H325ZM262 78C262 42 338 42 338 78A38 8 0 0 1 262 78ZM262 168A38 8 0 0 0 338 168C338 206 262 206 262 168Z");
+    var parts = [part("M262 78A38 8 0 0 0 338 78V168A38 8 0 0 1 262 168Z"), heads, n1, n2];
+    var links = FROM.map(function (f) { var x = f[1] + f[3] / 2, y = f[2], e = f[4], m = (x + e[0]) / 2; return el(svg, "path", { d: "M" + x + " " + y + "C" + m + " " + y + " " + m + " " + e[1] + " " + e[0] + " " + e[1], class: "link", pathLength: 1 }); });
+    [parts, nums].forEach(function (set) { set.forEach(function (e, i) { e.addEventListener("click", function (ev) { ev.stopPropagation(); pick = i; left = 4; t = STEP * 4 + .1; draw(0); }); }); });
+    svg.addEventListener("click", function () { pick = -1; t = still ? 10 : 0; draw(0); });
+    function draw(dt) {
+      if (pick >= 0) { if (!still && (left -= dt) <= 0) pick = -1; } else t = (t + dt) % END;
+      var ph = Math.min(4, Math.floor(t / STEP)), now = pick >= 0 ? pick : ph < 4 ? ph : -1, x = pick >= 0 ? 1 : Math.min(1, (t % STEP) / GO);
+      parts.forEach(function (p, i) { p.classList.toggle("on", i < ph || (i === ph && x === 1)); p.classList.toggle("hot", i === now && x === 1); });
+      nums.forEach(function (n, i) { n.classList.toggle("on", i === now); });
+      links.forEach(function (l, i) { l.style.opacity = i === now ? 1 : 0; l.style.strokeDasharray = x + " 2"; });
+      put(note, SAY[now < 0 ? 4 : now][L()]);
+    }
+    return { draw: draw, set: function (x) { t = x; draw(0); } };
+  })();
+
+  if (still) { slide.classList.add("live"); tests.set(10); home.set(11); vellum.set(10); new MutationObserver(function () { tests.draw(0); home.draw(0); vellum.draw(0); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] }); return; }
+  tests.draw(0); home.draw(0); vellum.draw(0);
   var on = false, last = 0;
-  function loop(now) { if (!on) return; var dt = Math.min(.05, (now - last) / 1000); last = now; tests.draw(dt); home.draw(dt); requestAnimationFrame(loop); }
+  function loop(now) { if (!on) return; var dt = Math.min(.05, (now - last) / 1000); last = now; tests.draw(dt); home.draw(dt); vellum.draw(dt); requestAnimationFrame(loop); }
   new IntersectionObserver(function (e) {
     var v = e[e.length - 1].isIntersecting; if (v) slide.classList.add("live");
     if (v && !on) { on = true; last = performance.now(); requestAnimationFrame(loop); } else if (!v) on = false;
